@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String</title>
+</head>
+<body>
+    <h1>String Lessons</h1>
+
+    <script>
+        let firstName = "Developer";
+        let lastName = "Kyaw Gyi";
+
+        // let fullName = firstName + " " + lastName;
+        // let fullName = firstName.concat(" ",lastName);
+        // let fullName = `${firstName} ${lastName}`;
+        // console.log(fullName);
+
+
+        // let fullName ="<h3>" + firstName + " " + lastName + "</h3>" + "I am 30 years old.";
+        // document.write(fullName);
+
+        let fullName = `<h3>${firstName} ${lastName}.</h3> I am 30 years old.`;
+        document.write(fullName);
+        document.write("<br>");
+
+        let job = "        developer     Kyaw Gyi          "
+        document.write(job.trim());
+        
+        console.log(job.toUpperCase());
+        console.log(job.toLowerCase());
+
+        let ser = "Developer Kyaw Gyi";
+        console.log(ser.search("Kyaw"));
+        console.log(ser.length);
+        console.log(ser.indexOf("Gyi")); 
+
+        let rep = "I Live in Myotha.";
+        console.log(rep);
+        console.log(rep.replace("Myotha", "Yangon"));
+        
+        let num = '1,234,343,345,434';
+        console.log(num);
+        // console.log(num.replace(',', ''));
+        // console.log(num.replace(/\,/g, '^'));
+        console.log(num.replaceAll(',', ''));
+        
+        document.write("I'm Kyaw Min Khant, 5'9\"");
+        document.write("<br>");
+        document.write('I\'m Kyaw Min Khant');
+        
+        
+        
+    </script>
+</body>
+</html>
