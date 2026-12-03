@@ -1,8 +1,0 @@
-{
-  "name": "arcana-tarot",
-  "version": "1.0.0",
-  "description": "Tarot reading website with AI reader and chat",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
