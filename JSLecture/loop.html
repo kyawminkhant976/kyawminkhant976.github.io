@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Looping</title>
+</head>
+<body>
+    <h1>Looping Lessons</h1>
+
+    <script>
+        //for looping
+
+        // document.write("<h5>hello world</h5>");
+
+        // for(intialize, condition, update) {
+        //     //code
+        // }
+
+        // for(let i = 0; i < 5; i++) {
+        //     document.write("<h3>Hello World</h3>");
+        // }
+
+        // for (let i = 0; i <= 100; i++) {
+        //         document.write(`<h3>Hello World ${i} </h3>`);
+        //     }
+
+            let laptopList = ['Macbook', 'Asus', 'Lenovo', 'Dell', 'HP', 'Acer'];
+
+            for(let i = 0; i < laptopList.length; i++){
+                document.write(`My Laptop is ${laptopList[i]} <br>`);
+            }
+
+            // *
+            // **
+            // ***
+
+            for(let i = 0; i < 4; i++) {
+                // document.write("*");
+                for(let k = 0; k <= i; k++){
+                    document.write("*");
+                }
+                document.write('<br>');
+            }
+            
+
+            //while loop
+
+            // while(condition){
+            //     code
+            //     update
+            // }
+
+            // let number = parseInt(prompt('Enter a number'));
+
+            // while(number < 100){
+            //     document.write(`Your number is while loop ;in ${number} <br>`);
+
+            //     //update
+            //     number += 10;
+            // }
+
+            //do while 
+            // do{
+            //     code
+            // }while(condition)
+
+            let num = parseInt(prompt("Enter a Number"));
+
+            do{
+                document.write(`Your number is do while loop in ${num} <br>`);
+                //update
+                num += 10;
+            }while(num < 100)
+
+    </script>
+</body>
+</html>
