@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Method</title>
+</head>
+<body>
+    <h1>Method Lessonsz</h1>
+
+
+    <h2 id="createTextNodeId"></h2>
+
+    <p>This is Set Attribute</p>
+
+    <p id="color" style="color: red;">Change Color</p>
+
+    <button onclick="createText()">Create Text Node</button>
+    <button onclick="createEle()">Create Element</button>
+    <button onclick="createAtt()">Create attribute</button>
+    <button onclick="changeColor()">Change</button>
+
+    <script>
+        function createText(){
+            let createText = document.createTextNode('Text Node');
+            let createTextNodeId = document.getElementById('createTextNodeId');
+            createTextNodeId.appendChild(createText);
+        }
+
+        function createEle(){
+            let myTag = document.createElement('h1');
+            myTag.innerText = "Create Element Node";
+            document.body.appendChild(myTag);
+        }
+        
+        function createAtt() {
+            let myP = document.getElementsByTagName('p');
+            myP[0].setAttribute('style', 'color:red;');
+        }
+
+        function changeColor(){
+            let myP = document.getElementById('color');
+            let colorName = myP.getAttribute('style');
+            
+            if (colorName == "color:red;") {
+                myP.removeAttribute('style');
+                myP.setAttribute('style', 'color:green;');
+            }else{
+                myP.removeAttribute('style');
+                myP.setAttribute('style', 'color:red;');
+            }
+        }
+    </script>
+</body>
+</html>

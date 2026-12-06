@@ -33,9 +33,30 @@
 
         //default parameter function
         function mult(num1 = 5, num2 = 20){
-            document.write()
+            document.write(`<h3>${num1} * ${num2} = ${num1 * num2} </h3>`)
         }
 
+        mult();
+        mult(53535,5353);
+
+        //return function
+
+        function sub(num1, num2){
+            let result = num1 - num2;
+            return result;
+        }
+
+        let data = sub(10,5);
+        console.log(data);
+        
+
+        if (data > 10) {
+            //logic
+            document.write(`<h3>Your Result is greater than 0</h3>`);
+        }else{
+            //logic
+            document.write(`<h3>Your Result is less than 0</h3>`);
+        }
     </script>
 
 </body>
