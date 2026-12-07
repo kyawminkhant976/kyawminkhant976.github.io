@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+</head>
+<body>
+    <h1>Student Register</h1>
+    <form action="" name="myForm">
+
+        <label for="name">Name</label><br>
+        <input type="text" name="name" id="name"><br><br>
+
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age"><br><br>
+
+        <label for="address">Address</label>
+        <input type="text" name="address" id="address"><br><br>
+
+        <button type="button" onclick="showData()">Register</button>
+
+    </form>
+
+    <h1>Student Lists</h1>
+    <table border="1" cellpadding="20" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Address</th>
+            </tr>
+        </thead>
+        <tbody id="mytbody">
+
+        </tbody>
+    </table>
+
+
+    <script>
+        //declaring array outside the function to push the data 
+        let studentList = [];
+
+        function showData(){
+            //get input data
+            // let name = document.getElementById('name').value;
+            let name = document.myForm.name.value;
+            let age = document.myForm.age.value;
+            let address = document.myForm.address.value;
+            
+            //create object
+            let student = {
+                studentName : name,
+                studentAge : age,
+                studentAddress : address
+            }
+
+            //create array
+            //array data push
+            studentList.push(student);
+            // console.log(studentList);
+
+            //show data
+            studentListData();
+        }
+
+        function studentListData(){
+            let studentData = '';
+            for (let i = 0; i < studentList.length; i++) {
+                // console.log(studentList[i]);
+                studentData += `
+                    <tr>
+                        <td> ${i + 1} </td>
+                        <td>${studentList[i].studentName}</td>
+                        <td>${studentList[i].studentAge}</td>
+                        <td>${studentList[i].studentAddress}</td>
+                    </tr>
+                `;
+            }
+
+        document.getElementById('mytbody').innerHTML = studentData;
+        }
+    </script>
+</body>
+</html>
