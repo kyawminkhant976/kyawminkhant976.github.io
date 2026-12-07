@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation</title>
+</head>
+<body>
+    <h1>Validation</h1>
+
+    <form action="login.php" onsubmit="return checkValidation()">
+        <label for="email">Email</label><br>
+        <input type="email" name="email" id="email">
+        <span id="emailError"></span><br><br>
+
+        <label for="password">Password</label><br>
+        <input type="password" name="password" id="password">
+        <span id="passwordError"></span><br><br>
+
+        <button type="submit">Login</button>
+
+        <script>
+            function checkValidation(){
+                //get input data
+                let email = document.getElementById('email').value;
+                let password = document.getElementById('password').value;
+                // console.log(email);
+                // console.log(password);
+
+                if(email == "" || email == null){
+                    document.getElementById('email').setAttribute('style', 'border: 1px solid red');
+                    document.getElementById('emailError').setAttribute('style', 'color: red');
+                    document.getElementById('emailError').innerText="Email is required!";
+                }else{
+                    document.getElementById('email').removeAttribute('style');
+                    document.getElementById('emailError').innerText = "";
+                    // return false;
+                }
+
+                if (password == "" || password == null) {
+                    document.getElementById('password').setAttribute('style', 'border: 1px solid red');
+                    document.getElementById('passwordError').setAttribute('style', 'color: red');
+                    document.getElementById('passwordError').innerText = "Password is required!";
+                } else {
+                    document.getElementById('password').removeAttribute('style');
+                    document.getElementById('passwordError').innerText = "";
+                    // return false;
+                }
+
+                return true;
+            }
+        </script>
+    </form>
+</body>
+</html>

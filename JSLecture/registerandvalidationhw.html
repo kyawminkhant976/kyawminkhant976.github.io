@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register & Validation</title>
+</head>
+<body>
+    <h1>Staff Monthly Salary</h1>
+    <form action="" name="myForm">
+
+        <label for="name">Name</label>
+        <input type="text" name="name" id="name">
+        <span id="nameError"></span><br><br>
+    
+        <label for="position">Position</label>
+        <input type="text" name="position" id="position">
+        <span id="positionError"></span><br><br>
+    
+        <label for="salary">Salary</label>
+        <input type="number" name="salary" id="salary">
+        <span id="salaryError"></span><br><br>
+    
+        <button type="button" onclick="showData()">Register</button>
+
+    </form>
+
+    <h1>Office Staff Salary Lists</h1>
+    <table border="1" cellpadding="20" cellspacing="0">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Salary</th>
+            </tr>
+        </thead>
+        <tbody id="mytbody">
+
+        </tbody>
+    </table>
+
+    <script>
+        let staffList =[];
+
+        function checkValidation() {
+            let name = document.myForm.name.value;
+            let position = document.myForm.position.value;
+            let salary = document.myForm.salary.value;
+           
+            if (name == "" || name == null) {
+                document.getElementById('name').setAttribute('style', "border: 1px solid red");
+                document.getElementById('nameError').setAttribute('style', 'color:red');
+                document.getElementById('nameError').innerText="Name is required";
+                return false;
+            }else {
+                document.getElementById('name').removeAttribute('style');
+                document.getElementById('nameError').innerText = "";
+            }
+    
+            if (position == "" || position == null) {
+                document.getElementById('position').setAttribute('style', "border: 1px solid red");
+                document.getElementById('positionError').setAttribute('style', 'color:red');
+                document.getElementById('positionError').innerText="Position is required";
+                return false;
+            }else {
+                document.getElementById('position').removeAttribute('style');
+                document.getElementById('positionError').innerText = "";
+            }
+    
+            if (salary == "" || salary == null) {
+                document.getElementById('salary').setAttribute('style', "border: 1px solid red");
+                document.getElementById('salaryError').setAttribute('style', 'color:red');
+                document.getElementById('salaryError').innerText="Salary is required";
+                return false;
+            }else {
+                document.getElementById('salary').removeAttribute('style');
+                document.getElementById('salaryError').innerText = "";
+            }
+
+            return true;
+        }
+
+
+        function showData(){
+        if (checkValidation()) {
+            
+            let name = document.myForm.name.value;
+            let position = document.myForm.position.value;
+            let salary = document.myForm.salary.value;
+
+            let staff = {
+                staffName : name,
+                staffPosition : position,
+                staffSalary : salary
+            }
+            staffList.push(staff);
+            staffListData();            
+
+            document.getElementById('name').value = "";
+            document.getElementById('position').value = "";
+            document.getElementById('salary').value = "";
+        }
+
+        }
+
+        function staffListData(){
+            let studentData = '';
+            for (let i = 0; i < staffList.length; i++) {
+                studentData += `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${staffList[i].staffName}</td>
+                    <td>${staffList[i].staffPosition}</td>
+                    <td>${staffList[i].staffSalary}</td>
+                </tr>
+                `;
+            }
+
+            document.getElementById('mytbody').innerHTML = studentData;
+        }
+    </script>
+
+
+</body>
+</html>
