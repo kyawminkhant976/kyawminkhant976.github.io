@@ -1,0 +1,58 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+html,body{
+    height: 100%;
+}
+
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hwBox{
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: white;
+    box-shadow: 0 2px 6px black;
+    padding: 20px 40px;
+    border-radius: 14px;
+    align-items: center;
+}
+
+h1{
+    text-align: center;
+    color: black;
+    padding-top: 60px;
+}
+.jshw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px 20px 80px;
+}
+
+.jsHomeworks{
+    width: 280px;
+    padding: 18px 30px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: black;
+    border: 1px solid black;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px black;
+    transition: transform 0.3s;
+}
+
+.jsHomeworks:hover{
+    background: white;
+    color: black;
+    transform: translate(-3px);
+}
