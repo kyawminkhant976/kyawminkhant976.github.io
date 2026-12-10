@@ -1,0 +1,62 @@
+/* ==========================================================
+   Drip District: design tokens
+   Change a brand color here and the whole site updates.
+   ========================================================== */
+:root {
+  /* Brand */
+  --dd-cream: #F3EEE3;
+  --dd-ink: #111111;
+  --dd-orange: #D9541E;
+  --dd-orange-deep: #B53F10;   /* orange for small text on cream (passes contrast) */
+  --dd-cream-lift: #FBF8F1;
+  --dd-cream-deep: #E7DFCE;
+
+  /* Theme tokens (light) */
+  --bg: var(--dd-cream);
+  --surface: var(--dd-cream-lift);
+  --surface-2: var(--dd-cream-deep);
+  --text: var(--dd-ink);
+  --muted: #575249;
+  --line: rgba(17, 17, 17, .18);
+  --line-strong: var(--dd-ink);
+  --accent: var(--dd-orange);
+  --accent-text: var(--dd-orange-deep);
+  --on-accent: var(--dd-ink);
+  --danger: #B3261E;
+  --footer-bg: #111111;
+  --footer-text: #F3EEE3;
+
+  /* Type */
+  --font-head: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+
+  /* Shape */
+  --radius: 3px;
+  --shadow-hard: 4px 4px 0 var(--line-strong);
+  --header-h: 80px;
+
+  /* Bootstrap bridge: makes Bootstrap follow our tokens (and dark mode) */
+  --bs-body-font-family: var(--font-body);
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-emphasis-color: var(--text);
+  --bs-secondary-color: var(--muted);
+  --bs-border-color: var(--line);
+  --bs-secondary-bg: var(--surface-2);
+  --bs-tertiary-bg: var(--surface-2);
+  --bs-border-radius: var(--radius);
+}
+
+html[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1B1B1B;
+  --surface-2: #262626;
+  --text: #F3EEE3;
+  --muted: #B9B3A6;
+  --line: rgba(243, 238, 227, .22);
+  --line-strong: #F3EEE3;
+  --accent-text: #F2784A;
+  --danger: #FF8F85;
+  --footer-bg: #0A0A0A;
+  color-scheme: dark;
+}

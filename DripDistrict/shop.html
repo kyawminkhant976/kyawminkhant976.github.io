@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop All Clothing | Drip District</title>
+<meta name="description" content="Browse tees, hoodies, joggers and jackets for men, boys and kids. Filter by size, color, price and brand.">
+<meta name="theme-color" content="#D9541E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Drip District"><meta property="og:title" content="Shop All Clothing | Drip District"><meta property="og:description" content="Browse tees, hoodies, joggers and jackets for men, boys and kids. Filter by size, color, price and brand."><meta property="og:image" content="./assets/images/logo/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/images/logo/logo.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+<div id="pageLoader" class="page-loader" aria-hidden="true"><img src="./assets/images/logo/logo.png" alt="" class="loader-logo"></div>
+<div class="announcement-bar" id="announcementBar">
+    <p>
+        Free shipping on orders over Ks 225,000.
+        Use code <strong>DRIP10</strong> for 10% off.
+    </p>
+
+    <button
+        type="button"
+        class="announcement-close"
+        id="announcementClose"
+        aria-label="Close announcement"
+    >
+        &times;
+    </button>
+</div>
+<header class="site-header sticky-top">
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class="container">
+<button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+<a class="navbar-brand" href="index.html"><img src="./assets/images/logo/logo.png" alt="Drip District home" height="52"></a>
+<ul class="navbar-nav main-nav d-none d-lg-flex mx-auto">
+<li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=men" role="button" data-bs-toggle="dropdown" aria-expanded="false">Men</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=men&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=men&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=men&amp;type=polos">Polos</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=men&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=men&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=men&amp;type=cargo-pants">Cargo pants</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=men&amp;type=bombers">Bombers</a></li><li><a href="shop.html?cat=men&amp;type=coats">Coats</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=men&amp;filter=new"><img src="assets/images/hero/mega-men.jpg" alt="New men arrivals" loading="lazy"><span>New men drop</span></a></div>
+</div></div></div></li><li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=boys" role="button" data-bs-toggle="dropdown" aria-expanded="false">Boys</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=boys&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=boys&amp;type=shirts">Shirts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=boys&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=boys&amp;type=shorts">Shorts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=boys&amp;type=bombers">Bombers</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=boys&amp;filter=new"><img src="assets/images/hero/mega-boys.jpg" alt="New boys arrivals" loading="lazy"><span>New boys drop</span></a></div>
+</div></div></div></li><li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=kids" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kids</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=kids&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=kids&amp;type=sets">Sets</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=kids&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=kids&amp;type=shorts">Shorts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=kids&amp;type=rain-jackets">Rain jackets</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=kids&amp;filter=new"><img src="assets/images/hero/mega-kids.jpg" alt="New kids arrivals" loading="lazy"><span>New kids drop</span></a></div>
+</div></div></div></li>
+<li class="nav-item"><a class="nav-link" href="shop.html?filter=new">New</a></li>
+<li class="nav-item"><a class="nav-link nav-sale" href="shop.html?filter=sale">Sale</a></li>
+<li class="nav-item"><a class="nav-link" href="lookbook.html">Lookbook</a></li>
+</ul>
+<div class="nav-icons">
+<span class="currency-label">MMK · Ks</span>
+<button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+<button type="button" class="icon-btn" data-bs-toggle="collapse" data-bs-target="#searchPanel" aria-expanded="false" aria-controls="searchPanel" aria-label="Search"><i class="bi bi-search"></i></button>
+<a href="wishlist.html" class="icon-btn d-none d-sm-inline-flex" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="count-badge" id="wishCount">0</span></a>
+<a href="account.html" class="icon-btn d-none d-sm-inline-flex account-icon-link" aria-label="Account"><i class="bi bi-person"></i></a>
+<button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#miniCart" aria-controls="miniCart" aria-label="Open cart"><i class="bi bi-bag"></i><span class="count-badge" id="cartCount">0</span></button>
+</div></div></nav>
+<div class="collapse search-panel" id="searchPanel"><div class="container py-3">
+<div class="search-box"><i class="bi bi-search"></i><input type="search" id="searchInput" class="form-control" placeholder="Search hoodies, tees, joggers" autocomplete="off" aria-label="Search products"></div>
+<ul class="search-suggestions list-unstyled" id="searchSuggestions" role="listbox"></ul>
+</div></div>
+</header>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+<div class="offcanvas-header"><img src="./assets/images/logo/logo.png" alt="Drip District" height="44" id="mobileMenuLabel"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+<div class="offcanvas-body">
+<div class="accordion accordion-flush" id="mobileAcc"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-men">Men</button></h2>
+<div id="m-men" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=men">All men</a></li><li><a href="shop.html?cat=men&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=men&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=men&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=men&amp;type=polos">Polos</a></li><li><a href="shop.html?cat=men&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=men&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=men&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=men&amp;type=cargo-pants">Cargo pants</a></li><li><a href="shop.html?cat=men&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=men&amp;type=bombers">Bombers</a></li><li><a href="shop.html?cat=men&amp;type=coats">Coats</a></li></ul></div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-boys">Boys</button></h2>
+<div id="m-boys" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=boys">All boys</a></li><li><a href="shop.html?cat=boys&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=boys&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=boys&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=boys&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=boys&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=boys&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=boys&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=boys&amp;type=bombers">Bombers</a></li></ul></div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-kids">Kids</button></h2>
+<div id="m-kids" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=kids">All kids</a></li><li><a href="shop.html?cat=kids&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=kids&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=kids&amp;type=sets">Sets</a></li><li><a href="shop.html?cat=kids&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=kids&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=kids&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=kids&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=kids&amp;type=rain-jackets">Rain jackets</a></li></ul></div></div></div></div>
+<ul class="list-unstyled mobile-links">
+<li><a href="shop.html?filter=new">New arrivals</a></li><li><a href="shop.html?filter=sale">Sale</a></li><li><a href="lookbook.html">Lookbook</a></li>
+<li><a href="wishlist.html">Wishlist</a></li><li><a href="account.html">My account</a></li><li><a href="track-order.html">Track order</a></li><li><a href="contact.html">Contact</a></li>
+</ul></div></div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="miniCart" aria-labelledby="miniCartLabel">
+<div class="offcanvas-header"><h2 class="offcanvas-title h5" id="miniCartLabel">Your cart</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+<div class="offcanvas-body d-flex flex-column">
+<div class="ship-progress"><p class="ship-msg mb-1" data-ship-msg>You are Ks 225,000 away from free shipping</p><div class="progress" role="progressbar" aria-label="Free shipping progress"><div class="progress-bar" data-ship-bar style="width:0%"></div></div></div>
+<ul class="list-unstyled mini-cart-items flex-grow-1" id="miniCartItems"></ul>
+<p class="empty-note text-center" id="miniCartEmpty">Your cart is empty. <a href="shop.html">Start shopping</a></p>
+<div class="mini-cart-foot"><div class="d-flex justify-content-between fw-bold mb-3"><span>Subtotal</span><span id="miniCartSubtotal">Ks 0</span></div>
+<a href="cart.html" class="btn btn-outline-dd w-100 mb-2">View cart</a><a href="checkout.html" class="btn btn-dd w-100">Checkout</a></div>
+</div></div>
+<main id="main">
+<nav aria-label="Breadcrumb" class="crumbs"><div class="container"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" aria-current="page">Shop</li></ol></div></nav>
+
+<div class="page-head"><div class="container"><h1>Shop all</h1><p>Filter by size, color, price and brand.</p></div></div>
+<section class="section pt-4"><div class="container"><div class="row g-4">
+<div class="col-lg-3"><div class="offcanvas-lg offcanvas-start filters" tabindex="-1" id="filterPanel" aria-labelledby="filterTitle">
+<div class="offcanvas-header"><h2 class="h5 mb-0" id="filterTitle">Filters</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filterPanel" aria-label="Close"></button></div>
+<div class="offcanvas-body d-block"><div class="filter-group"><h3 class="filter-title">Category</h3><div class="form-check"><input class="form-check-input filter-cat" type="checkbox" value="men" id="fc-men"><label class="form-check-label" for="fc-men">Men</label></div><div class="form-check"><input class="form-check-input filter-cat" type="checkbox" value="boys" id="fc-boys"><label class="form-check-label" for="fc-boys">Boys</label></div><div class="form-check"><input class="form-check-input filter-cat" type="checkbox" value="kids" id="fc-kids"><label class="form-check-label" for="fc-kids">Kids</label></div></div>
+<div class="filter-group"><h3 class="filter-title">Size</h3><div class="size-options"><input type="checkbox" class="btn-check filter-size" id="fs-S" value="S"><label class="size-btn" for="fs-S">S</label><input type="checkbox" class="btn-check filter-size" id="fs-M" value="M"><label class="size-btn" for="fs-M">M</label><input type="checkbox" class="btn-check filter-size" id="fs-L" value="L"><label class="size-btn" for="fs-L">L</label><input type="checkbox" class="btn-check filter-size" id="fs-XL" value="XL"><label class="size-btn" for="fs-XL">XL</label><input type="checkbox" class="btn-check filter-size" id="fs-XXL" value="XXL"><label class="size-btn" for="fs-XXL">XXL</label><input type="checkbox" class="btn-check filter-size" id="fs-2" value="2"><label class="size-btn" for="fs-2">2</label><input type="checkbox" class="btn-check filter-size" id="fs-3" value="3"><label class="size-btn" for="fs-3">3</label><input type="checkbox" class="btn-check filter-size" id="fs-4" value="4"><label class="size-btn" for="fs-4">4</label><input type="checkbox" class="btn-check filter-size" id="fs-5" value="5"><label class="size-btn" for="fs-5">5</label><input type="checkbox" class="btn-check filter-size" id="fs-6" value="6"><label class="size-btn" for="fs-6">6</label><input type="checkbox" class="btn-check filter-size" id="fs-8" value="8"><label class="size-btn" for="fs-8">8</label><input type="checkbox" class="btn-check filter-size" id="fs-10" value="10"><label class="size-btn" for="fs-10">10</label><input type="checkbox" class="btn-check filter-size" id="fs-12" value="12"><label class="size-btn" for="fs-12">12</label><input type="checkbox" class="btn-check filter-size" id="fs-14" value="14"><label class="size-btn" for="fs-14">14</label></div></div>
+<div class="filter-group"><h3 class="filter-title">Color</h3><div class="swatches"><input type="checkbox" class="btn-check filter-color" id="fk-black" value="black"><label class="swatch" for="fk-black" style="--sw:#111111" title="Black"><span class="visually-hidden">Black</span></label><input type="checkbox" class="btn-check filter-color" id="fk-cream" value="cream"><label class="swatch" for="fk-cream" style="--sw:#F3EEE3" title="Cream"><span class="visually-hidden">Cream</span></label><input type="checkbox" class="btn-check filter-color" id="fk-orange" value="orange"><label class="swatch" for="fk-orange" style="--sw:#D9541E" title="Orange"><span class="visually-hidden">Orange</span></label><input type="checkbox" class="btn-check filter-color" id="fk-grey" value="grey"><label class="swatch" for="fk-grey" style="--sw:#8A8A8A" title="Grey"><span class="visually-hidden">Grey</span></label><input type="checkbox" class="btn-check filter-color" id="fk-navy" value="navy"><label class="swatch" for="fk-navy" style="--sw:#1F2A44" title="Navy"><span class="visually-hidden">Navy</span></label></div></div>
+<div class="filter-group"><h3 class="filter-title">Price</h3><input type="range" class="form-range" id="priceRange" min="0" max="450000" value="450000" aria-label="Maximum price"><div class="d-flex justify-content-between small"><span>Ks 0</span><span>Up to $<output id="priceOut">100</output></span></div></div>
+<div class="filter-group"><h3 class="filter-title">Brand</h3><div class="form-check"><input class="form-check-input filter-brand" type="checkbox" value="Drip District" id="fb-0"><label class="form-check-label" for="fb-0">Drip District</label></div><div class="form-check"><input class="form-check-input filter-brand" type="checkbox" value="Street Core" id="fb-1"><label class="form-check-label" for="fb-1">Street Core</label></div><div class="form-check"><input class="form-check-input filter-brand" type="checkbox" value="Mini Fits" id="fb-2"><label class="form-check-label" for="fb-2">Mini Fits</label></div></div>
+<button type="button" class="btn btn-outline-dd w-100" id="clearFilters">Clear filters</button></div></div></div>
+<div class="col-lg-9"><div class="shop-toolbar"><button class="btn btn-outline-dd d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterPanel" aria-controls="filterPanel"><i class="bi bi-sliders"></i> Filters</button>
+<p class="mb-0 result-count"><span id="resultCount">12</span> products</p>
+<div class="sort-wrap"><label for="sortSelect" class="form-label mb-0">Sort by</label><select id="sortSelect" class="form-select form-select-sm"><option value="popular">Most popular</option><option value="newest">Newest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select></div></div>
+<div class="row g-3 g-lg-4" id="productGrid"><div class="col-6 col-md-4 product-col" data-id="1" data-category="men" data-brand="Drip District" data-price="130500" data-color="black" data-sizes="S,M,L,XL" data-date="2026-12-01" data-popularity="80" data-badge="new">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=1" class="product-link"><img src="assets/images/products/p01-1.jpg" alt="Oversized Drip Tee" class="img-main" loading="lazy"><img src="assets/images/products/p01-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-new">New</span>
+<button class="btn-wish" type="button" data-id="1" aria-label="Add Oversized Drip Tee to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="1" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Men</p>
+<h3 class="product-name"><a href="product.html?id=1">Oversized Drip Tee</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(23)</span></div>
+<p class="product-price"><span class="price-now" data-price="130500">Ks 130,500</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="2" data-category="men" data-brand="Street Core" data-price="243000" data-color="grey" data-sizes="S,M,L,XL" data-date="2026-10-12" data-popularity="95" data-badge="sale">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=2" class="product-link"><img src="assets/images/products/p02-1.jpg" alt="Street Cargo Joggers" class="img-main" loading="lazy"><img src="assets/images/products/p02-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-sale">Sale</span>
+<button class="btn-wish" type="button" data-id="2" aria-label="Add Street Cargo Joggers to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="2" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Men</p>
+<h3 class="product-name"><a href="product.html?id=2">Street Cargo Joggers</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(26)</span></div>
+<p class="product-price"><span class="price-now" data-price="243000">Ks 243,000</span> <del class="price-old">Ks 310,500</del></p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="3" data-category="men" data-brand="Drip District" data-price="279000" data-color="orange" data-sizes="M,L,XL,XXL" data-date="2026-11-20" data-popularity="150" data-badge="best">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=3" class="product-link"><img src="assets/images/products/p03-1.jpg" alt="Orange Panel Hoodie" class="img-main" loading="lazy"><img src="assets/images/products/p03-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-best">Best seller</span>
+<button class="btn-wish" type="button" data-id="3" aria-label="Add Orange Panel Hoodie to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="3" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Men</p>
+<h3 class="product-name"><a href="product.html?id=3">Orange Panel Hoodie</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(29)</span></div>
+<p class="product-price"><span class="price-now" data-price="279000">Ks 279,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="4" data-category="men" data-brand="Street Core" data-price="400500" data-color="navy" data-sizes="S,M,L,XL" data-date="2026-09-02" data-popularity="60" data-badge="">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=4" class="product-link"><img src="assets/images/products/p04-1.jpg" alt="Washed Denim Jacket" class="img-main" loading="lazy"><img src="assets/images/products/p04-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+
+<button class="btn-wish" type="button" data-id="4" aria-label="Add Washed Denim Jacket to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="4" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Men</p>
+<h3 class="product-name"><a href="product.html?id=4">Washed Denim Jacket</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(32)</span></div>
+<p class="product-price"><span class="price-now" data-price="400500">Ks 400,500</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="5" data-category="boys" data-brand="Mini Fits" data-price="99000" data-color="cream" data-sizes="8,10,12,14" data-date="2026-10-30" data-popularity="70" data-badge="">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=5" class="product-link"><img src="assets/images/products/p05-1.jpg" alt="Boys Graphic Tee" class="img-main" loading="lazy"><img src="assets/images/products/p05-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+
+<button class="btn-wish" type="button" data-id="5" aria-label="Add Boys Graphic Tee to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="5" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Boys</p>
+<h3 class="product-name"><a href="product.html?id=5">Boys Graphic Tee</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(35)</span></div>
+<p class="product-price"><span class="price-now" data-price="99000">Ks 99,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="6" data-category="boys" data-brand="Mini Fits" data-price="171000" data-color="black" data-sizes="8,10,12,14" data-date="2026-10-05" data-popularity="110" data-badge="sale">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=6" class="product-link"><img src="assets/images/products/p06-1.jpg" alt="Boys Fleece Hoodie" class="img-main" loading="lazy"><img src="assets/images/products/p06-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-sale">Sale</span>
+<button class="btn-wish" type="button" data-id="6" aria-label="Add Boys Fleece Hoodie to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="6" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Boys</p>
+<h3 class="product-name"><a href="product.html?id=6">Boys Fleece Hoodie</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(38)</span></div>
+<p class="product-price"><span class="price-now" data-price="171000">Ks 171,000</span> <del class="price-old">Ks 216,000</del></p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="7" data-category="boys" data-brand="Street Core" data-price="135000" data-color="navy" data-sizes="8,10,12,14" data-date="2026-08-18" data-popularity="45" data-badge="">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=7" class="product-link"><img src="assets/images/products/p07-1.jpg" alt="Boys Track Pants" class="img-main" loading="lazy"><img src="assets/images/products/p07-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+
+<button class="btn-wish" type="button" data-id="7" aria-label="Add Boys Track Pants to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="7" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Boys</p>
+<h3 class="product-name"><a href="product.html?id=7">Boys Track Pants</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(41)</span></div>
+<p class="product-price"><span class="price-now" data-price="135000">Ks 135,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="8" data-category="boys" data-brand="Drip District" data-price="252000" data-color="black" data-sizes="10,12,14" data-date="2026-12-03" data-popularity="55" data-badge="new">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=8" class="product-link"><img src="assets/images/products/p08-1.jpg" alt="Boys Bomber Jacket" class="img-main" loading="lazy"><img src="assets/images/products/p08-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-new">New</span>
+<button class="btn-wish" type="button" data-id="8" aria-label="Add Boys Bomber Jacket to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="8" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Boys</p>
+<h3 class="product-name"><a href="product.html?id=8">Boys Bomber Jacket</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(44)</span></div>
+<p class="product-price"><span class="price-now" data-price="252000">Ks 252,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="9" data-category="kids" data-brand="Mini Fits" data-price="81000" data-color="orange" data-sizes="2,3,4,5,6" data-date="2026-11-02" data-popularity="65" data-badge="">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=9" class="product-link"><img src="assets/images/products/p09-1.jpg" alt="Kids Dino Tee" class="img-main" loading="lazy"><img src="assets/images/products/p09-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+
+<button class="btn-wish" type="button" data-id="9" aria-label="Add Kids Dino Tee to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="9" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Kids</p>
+<h3 class="product-name"><a href="product.html?id=9">Kids Dino Tee</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(47)</span></div>
+<p class="product-price"><span class="price-now" data-price="81000">Ks 81,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="10" data-category="kids" data-brand="Mini Fits" data-price="153000" data-color="grey" data-sizes="3,4,5,6" data-date="2026-10-22" data-popularity="120" data-badge="best">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=10" class="product-link"><img src="assets/images/products/p10-1.jpg" alt="Kids Zip Hoodie" class="img-main" loading="lazy"><img src="assets/images/products/p10-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-best">Best seller</span>
+<button class="btn-wish" type="button" data-id="10" aria-label="Add Kids Zip Hoodie to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="10" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Kids</p>
+<h3 class="product-name"><a href="product.html?id=10">Kids Zip Hoodie</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(50)</span></div>
+<p class="product-price"><span class="price-now" data-price="153000">Ks 153,000</span> </p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="11" data-category="kids" data-brand="Mini Fits" data-price="180000" data-color="cream" data-sizes="2,3,4,5,6" data-date="2026-09-15" data-popularity="90" data-badge="sale">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=11" class="product-link"><img src="assets/images/products/p11-1.jpg" alt="Kids Jogger Set" class="img-main" loading="lazy"><img src="assets/images/products/p11-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-sale">Sale</span>
+<button class="btn-wish" type="button" data-id="11" aria-label="Add Kids Jogger Set to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="11" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Kids</p>
+<h3 class="product-name"><a href="product.html?id=11">Kids Jogger Set</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(53)</span></div>
+<p class="product-price"><span class="price-now" data-price="180000">Ks 180,000</span> <del class="price-old">Ks 225,000</del></p>
+</div>
+</article></div>
+<div class="col-6 col-md-4 product-col" data-id="12" data-category="kids" data-brand="Drip District" data-price="162000" data-color="orange" data-sizes="3,4,5,6" data-date="2026-12-05" data-popularity="40" data-badge="new">
+<article class="product-card">
+<div class="product-media">
+<a href="product.html?id=12" class="product-link"><img src="assets/images/products/p12-1.jpg" alt="Kids Rain Jacket" class="img-main" loading="lazy"><img src="assets/images/products/p12-2.jpg" alt="" class="img-hover" loading="lazy"></a>
+<span class="badge-tag badge-new">New</span>
+<button class="btn-wish" type="button" data-id="12" aria-label="Add Kids Rain Jacket to wishlist"><i class="bi bi-heart"></i></button>
+<button class="btn-quick" type="button" data-id="12" data-bs-toggle="modal" data-bs-target="#quickViewModal">Quick view</button>
+</div>
+<div class="product-info">
+<p class="product-cat">Kids</p>
+<h3 class="product-name"><a href="product.html?id=12">Kids Rain Jacket</a></h3>
+<div class="product-rating" aria-label="Rated 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i> <span>(56)</span></div>
+<p class="product-price"><span class="price-now" data-price="162000">Ks 162,000</span> </p>
+</div>
+</article></div></div>
+<p class="empty-note text-center d-none" id="noResults">No products match those filters. <button type="button" class="btn btn-link p-0 align-baseline" id="resetFromEmpty">Clear filters</button></p>
+<div class="text-center mt-5"><button type="button" class="btn btn-outline-dd" id="loadMore">Load more</button></div>
+<nav aria-label="Product pages" class="mt-4"><ul class="pagination justify-content-center"><li class="page-item disabled"><a class="page-link" href="#">Previous</a></li><li class="page-item active" aria-current="page"><a class="page-link" href="#">1</a></li><li class="page-item"><a class="page-link" href="#">2</a></li><li class="page-item"><a class="page-link" href="#">3</a></li><li class="page-item"><a class="page-link" href="#">Next</a></li></ul></nav>
+</div></div></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="row g-4">
+<div class="col-lg-4"><img src="./assets/images/logo/logo.png" alt="Drip District" height="64" class="mb-3"><p>Everyday Drip District | Clothing for Men, Boys and Kids. Made to be worn hard and washed often.</p>
+<div class="social"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div></div>
+<div class="col-6 col-lg-2"><h2 class="footer-title">Shop</h2><ul class="list-unstyled"><li><a href="shop.html?cat=men">Men</a></li><li><a href="shop.html?cat=boys">Boys</a></li><li><a href="shop.html?cat=kids">Kids</a></li><li><a href="shop.html?filter=new">New arrivals</a></li><li><a href="shop.html?filter=sale">Sale</a></li></ul></div>
+<div class="col-6 col-lg-2"><h2 class="footer-title">Help</h2><ul class="list-unstyled"><li><a href="faq.html">FAQ</a></li><li><a href="shipping-returns.html">Shipping and returns</a></li><li><a href="size-guide.html">Size guide</a></li><li><a href="track-order.html">Track order</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div class="col-lg-4"><h2 class="footer-title">Get 10% off your first order</h2><form class="newsletter-form" id="footerNewsletter"><label for="footerEmail" class="visually-hidden">Email address</label><div class="input-group"><input type="email" id="footerEmail" class="form-control" placeholder="Your email" required><button class="btn btn-dd" type="submit">Sign up</button></div></form></div>
+</div>
+<div class="footer-bottom"><p class="mb-0">&copy; <span id="year">2026</span> Drip District. All rights reserved.</p>
+<div class="pay-icons" aria-label="Accepted payments"><i class="bi bi-credit-card"></i><i class="bi bi-paypal"></i><i class="bi bi-apple"></i><i class="bi bi-google"></i><i class="bi bi-wallet2"></i></div></div>
+</div></footer>
+
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="qvTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+<button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal-body"><div class="row g-4"><div class="col-md-6"><img src="" alt="" id="qvImage" class="img-fluid"></div>
+<div class="col-md-6"><h2 class="h4" id="qvTitle"></h2><div class="product-rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div><p class="fs-5 fw-bold" id="qvPrice"></p>
+<p class="small" id="qvDesc">Soft heavyweight cotton with a relaxed fit.</p>
+<div class="mb-3"><span class="form-label d-block">Size</span><div class="size-options" id="qvSizes"></div></div>
+<div class="d-flex gap-2"><button class="btn btn-dd flex-grow-1" id="qvAdd" type="button">Add to cart</button><a href="product.html" class="btn btn-outline-dd" id="qvLink">Full details</a></div></div></div></div>
+</div></div></div>
+
+<div class="modal fade" id="newsletterModal" tabindex="-1" aria-labelledby="nlTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content newsletter-modal">
+<button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal-body text-center p-4 p-md-5"><img src="./assets/images/logo/logo.png" alt="" height="70" class="mb-3"><h2 class="h3" id="nlTitle">Take 10% off your first order</h2><p>Join the list for new drops and member-only sales.</p>
+<form id="popupNewsletter"><label for="popupEmail" class="visually-hidden">Email address</label><input type="email" id="popupEmail" class="form-control mb-2" placeholder="Your email" required><button class="btn btn-dd w-100" type="submit">Get my code</button></form></div>
+</div></div></div>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toastBox" aria-live="polite"></div>
+<a href="https://wa.me/10000000000" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<button type="button" id="backToTop" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="vendor/jquery/jquery-3.7.1.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js"></script><script src="js/cart.js"></script><script src="js/main.js"></script><script src="js/navbar.js"></script><script src="js/animations.js"></script>
+</body></html>

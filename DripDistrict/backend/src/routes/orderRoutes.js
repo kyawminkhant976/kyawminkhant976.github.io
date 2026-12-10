@@ -1,0 +1,13 @@
+const router = require('express').Router();
+const { createOrder, myOrders, trackOrder, confirmReceived, uploadPaymentProof, adminOrders, adminPaymentProof, adminUpdateOrder } = require('../controllers/orderController');
+const { protect, adminOnly } = require('../middleware/auth');
+const paymentUpload = require('../middleware/paymentUpload');
+router.get('/admin/orders', protect, adminOnly, adminOrders);
+router.get('/admin/orders/:id/payment-proof', protect, adminOnly, adminPaymentProof);
+router.patch('/admin/orders/:id', protect, adminOnly, adminUpdateOrder);
+router.post('/', protect, createOrder);
+router.post('/:orderNumber/payment-proof', protect, paymentUpload.single('paymentProof'), uploadPaymentProof);
+router.get('/mine', protect, myOrders);
+router.post('/:id/received', protect, confirmReceived);
+router.get('/track/:orderNumber', trackOrder);
+module.exports = router;

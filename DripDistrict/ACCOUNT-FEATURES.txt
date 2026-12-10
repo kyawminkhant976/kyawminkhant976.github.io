@@ -1,0 +1,33 @@
+DRIP DISTRICT - FRONTEND DEMO ACCOUNT FEATURES
+
+Login
+- Email and password validation
+- Password show/hide control
+- Remember me option
+- Incorrect credential feedback
+- Forgot password demo reset flow
+
+Sign up
+- First and last name, email, password, confirm password
+- Password length validation and strength indicator
+- Duplicate email check
+- Store policy checkbox
+- Password show/hide controls
+
+Account
+- Demo profile data is loaded into the account details form
+- Profile changes are saved in this browser
+- Logout clears the current demo session
+- Account pages redirect to login when no demo session exists
+
+IMPORTANT LIMITATION
+This is a frontend-only demonstration. Demo accounts are stored in the current browser's local storage and are not synced between devices or users. The password digest is generated in the browser, but this is NOT production authentication. There is no server-side identity verification, email verification, secure password reset, OAuth, or real payment/order service. Do not use real or reused passwords or personal information. A production store needs a backend authentication provider and secure server-side session handling.
+
+Run locally with VS Code Live Server (or another localhost server) so the browser Web Crypto API is available.
+
+LIVE CUSTOMER ORDER HISTORY
+- My Account > Order history now loads the signed-in customer's real orders from GET /api/orders/mine.
+- It shows the current payment/order stage and a progress timeline instead of hard-coded sample orders.
+- Admin payment confirmation updates the same MongoDB order; customers see the updated state when they refresh or reopen Order history.
+- When an order is marked Delivered by the admin, the customer can confirm receipt. This changes the order status to received.
+- Customer receipt confirmation is authenticated and limited to the customer's own order.

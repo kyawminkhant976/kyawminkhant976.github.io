@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Drip District</title>
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin-wrap{max-width:1180px;margin:48px auto;padding:0 18px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.admin-stat{background:var(--bs-tertiary-bg);border-radius:14px;padding:20px;height:100%}.admin-order{border:1px solid var(--bs-border-color);border-radius:14px;padding:20px;margin:14px 0;background:var(--bs-body-bg)}.proof-img{max-width:100%;max-height:520px;object-fit:contain;background:#f5f5f5;border-radius:10px}.status-pill{display:inline-block;padding:5px 10px;border-radius:30px;background:#fff3cd;color:#765500;font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="admin-wrap">
+  <div class="admin-top"><div><p class="text-uppercase small mb-1">Drip District</p><h1 class="h2 mb-0">Order Management</h1></div><div><a href="index.html" class="btn btn-outline-secondary me-2">View store</a><button id="adminLogout" class="btn btn-dark">Log out</button></div></div>
+  <div id="adminMessage" class="alert alert-info">Checking administrator access…</div>
+  <section id="adminPanel" class="d-none">
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-3"><div class="admin-stat"><div class="small text-muted">Total orders</div><div class="h2" id="statTotal">0</div></div></div>
+      <div class="col-6 col-lg-3"><div class="admin-stat"><div class="small text-muted">Payment proofs to review</div><div class="h2" id="statReview">0</div></div></div>
+      <div class="col-6 col-lg-3"><div class="admin-stat"><div class="small text-muted">Paid orders</div><div class="h2" id="statPaid">0</div></div></div>
+      <div class="col-6 col-lg-3"><div class="admin-stat"><div class="small text-muted">In delivery</div><div class="h2" id="statDelivery">0</div></div></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mb-3"><input id="orderSearch" class="form-control" style="max-width:360px" placeholder="Search order number or customer email"><button id="refreshOrders" class="btn btn-outline-dark"><i class="bi bi-arrow-clockwise"></i> Refresh</button></div>
+    <div id="ordersList"></div>
+  </section>
+</div>
+<script src="vendor/jquery/jquery-3.7.1.min.js"></script>
+<script src="js/admin.js"></script>
+</body></html>

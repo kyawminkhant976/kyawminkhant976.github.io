@@ -1,0 +1,45 @@
+DRIP DISTRICT - BACKEND + WEBSITE
+
+Your original website design, product images, and page structure are preserved.
+
+AUTHENTICATION NOW CONNECTS TO THE BACKEND
+- Signup sends first name, last name, email, and password to POST /api/auth/register.
+- Login sends email and password to POST /api/auth/login.
+- The API stores password hashes in MongoDB and returns a signed login token.
+- The account page uses the protected PATCH /api/auth/me endpoint to update first and last name.
+- The account email is read-only for now.
+- Password reset by email is not implemented yet, so the reset form explains that honestly.
+
+START THE BACKEND
+1. Open this DripDistrict folder in VS Code.
+2. Open Terminal and run:
+   cd backend
+   npm install
+3. Make sure backend/.env exists. If you already have your own working .env, keep it.
+   If not, copy .env.example to .env and enter your MongoDB Atlas URI and a new JWT secret.
+4. Start the API:
+   npm run dev
+5. Check this URL:
+   http://localhost:5001/api/health
+   It should return: {"status":"ok","service":"Drip District API"}
+
+START THE WEBSITE
+1. Keep the backend terminal running.
+2. Open the DripDistrict folder in VS Code.
+3. Use Live Server to open index.html.
+4. The frontend expects Live Server at http://127.0.0.1:5500.
+   If your browser shows a different origin, update CLIENT_ORIGIN in backend/.env
+   to match it exactly, then restart the backend.
+
+IMPORTANT
+- The frontend calls the API at http://localhost:5001/api.
+- This ZIP intentionally does NOT include backend/.env or backend/node_modules.
+  Keep your existing backend/.env file and do not share it; it contains private credentials.
+  If you extract this ZIP over your existing project, copy your existing backend/.env
+  into the new backend folder before starting the server.
+- Existing browser-only demo accounts are not migrated into MongoDB. Create a new account
+  through the updated signup page.
+- Product browsing and cart/checkout are still on the existing frontend demo flow.
+  They are the next integration stage.
+- The checkout API creates unpaid orders only. Do not collect real payment details until
+  a payment provider and secure payment flow have been integrated.

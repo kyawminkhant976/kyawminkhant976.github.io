@@ -1,0 +1,24 @@
+/* ==========================================================
+   Fonts. Paths start from the css/ folder.
+   If a file name differs on your computer, change it here to match.
+   ========================================================== */
+
+/* Barlow Condensed: headings, buttons, navigation */
+@font-face { font-family: 'Barlow Condensed'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/Barlow_Condensed/BarlowCondensed-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/Barlow_Condensed/BarlowCondensed-Bold.ttf") format("truetype"); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/Barlow_Condensed/BarlowCondensed-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; font-style: italic; font-display: swap;
+  src: url("../assets/fonts/Barlow_Condensed/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype"); }
+
+/* Inter: body text. One variable file covers every weight. */
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-style: normal; font-display: swap;
+  src: url("../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype"); }
+
+/* If your Inter folder only has separate files, delete the block above and use these:
+@font-face { font-family:'Inter'; font-weight:400; font-display:swap; src:url("../assets/fonts/Inter/static/Inter_18pt-Regular.ttf") format("truetype"); }
+@font-face { font-family:'Inter'; font-weight:500; font-display:swap; src:url("../assets/fonts/Inter/static/Inter_18pt-Medium.ttf") format("truetype"); }
+@font-face { font-family:'Inter'; font-weight:600; font-display:swap; src:url("../assets/fonts/Inter/static/Inter_18pt-SemiBold.ttf") format("truetype"); }
+*/

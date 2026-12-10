@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { register, login, me, updateMe } = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+const limiter = require('express-rate-limit');
+const authLimiter = limiter({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false, message: { message: 'Too many attempts. Please try again in 15 minutes.' } });
+router.post('/register', authLimiter, register);
+router.post('/login', authLimiter, login);
+router.get('/me', protect, me);
+router.patch('/me', protect, updateMe);
+module.exports = router;

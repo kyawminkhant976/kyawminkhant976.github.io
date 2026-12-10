@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Drip District</title>
+<meta name="description" content="Secure checkout for your Drip District order. This is a demo checkout.">
+<meta name="theme-color" content="#D9541E">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Drip District"><meta property="og:title" content="Checkout | Drip District"><meta property="og:description" content="Secure checkout for your Drip District order. This is a demo checkout."><meta property="og:image" content="./assets/images/logo/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/images/logo/logo.png">
+<link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="checkout">
+<div id="pageLoader" class="page-loader" aria-hidden="true"><img src="./assets/images/logo/logo.png" alt="" class="loader-logo"></div>
+<div class="announcement-bar" id="announcementBar">
+    <p>
+        Free shipping on orders over Ks 225,000.
+        Use code <strong>DRIP10</strong> for 10% off.
+    </p>
+
+    <button
+        type="button"
+        class="announcement-close"
+        id="announcementClose"
+        aria-label="Close announcement"
+    >
+        &times;
+    </button>
+</div>
+<header class="site-header sticky-top">
+<nav class="navbar navbar-expand-lg" aria-label="Main navigation"><div class="container">
+<button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu"><i class="bi bi-list"></i></button>
+<a class="navbar-brand" href="index.html"><img src="./assets/images/logo/logo.png" alt="Drip District home" height="52"></a>
+<ul class="navbar-nav main-nav d-none d-lg-flex mx-auto">
+<li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=men" role="button" data-bs-toggle="dropdown" aria-expanded="false">Men</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=men&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=men&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=men&amp;type=polos">Polos</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=men&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=men&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=men&amp;type=cargo-pants">Cargo pants</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=men&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=men&amp;type=bombers">Bombers</a></li><li><a href="shop.html?cat=men&amp;type=coats">Coats</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=men&amp;filter=new"><img src="assets/images/hero/mega-men.jpg" alt="New men arrivals" loading="lazy"><span>New men drop</span></a></div>
+</div></div></div></li><li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=boys" role="button" data-bs-toggle="dropdown" aria-expanded="false">Boys</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=boys&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=boys&amp;type=shirts">Shirts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=boys&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=boys&amp;type=shorts">Shorts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=boys&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=boys&amp;type=bombers">Bombers</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=boys&amp;filter=new"><img src="assets/images/hero/mega-boys.jpg" alt="New boys arrivals" loading="lazy"><span>New boys drop</span></a></div>
+</div></div></div></li><li class="nav-item dropdown dropdown-mega">
+<a class="nav-link dropdown-toggle" href="shop.html?cat=kids" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kids</a>
+<div class="dropdown-menu mega-menu"><div class="container"><div class="row g-4"><div class="col-4"><h6 class="mega-title">Tops</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=kids&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=kids&amp;type=sets">Sets</a></li></ul></div><div class="col-4"><h6 class="mega-title">Bottoms</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=kids&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=kids&amp;type=shorts">Shorts</a></li></ul></div><div class="col-4"><h6 class="mega-title">Outerwear</h6><ul class="list-unstyled"><li><a href="shop.html?cat=kids&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=kids&amp;type=rain-jackets">Rain jackets</a></li></ul></div>
+<div class="col-3 mega-promo"><a href="shop.html?cat=kids&amp;filter=new"><img src="assets/images/hero/mega-kids.jpg" alt="New kids arrivals" loading="lazy"><span>New kids drop</span></a></div>
+</div></div></div></li>
+<li class="nav-item"><a class="nav-link" href="shop.html?filter=new">New</a></li>
+<li class="nav-item"><a class="nav-link nav-sale" href="shop.html?filter=sale">Sale</a></li>
+<li class="nav-item"><a class="nav-link" href="lookbook.html">Lookbook</a></li>
+</ul>
+<div class="nav-icons">
+<span class="currency-label">MMK · Ks</span>
+<button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+<button type="button" class="icon-btn" data-bs-toggle="collapse" data-bs-target="#searchPanel" aria-expanded="false" aria-controls="searchPanel" aria-label="Search"><i class="bi bi-search"></i></button>
+<a href="wishlist.html" class="icon-btn d-none d-sm-inline-flex" aria-label="Wishlist"><i class="bi bi-heart"></i><span class="count-badge" id="wishCount">0</span></a>
+<a href="account.html" class="icon-btn d-none d-sm-inline-flex account-icon-link" aria-label="Account"><i class="bi bi-person"></i></a>
+<button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#miniCart" aria-controls="miniCart" aria-label="Open cart"><i class="bi bi-bag"></i><span class="count-badge" id="cartCount">0</span></button>
+</div></div></nav>
+<div class="collapse search-panel" id="searchPanel"><div class="container py-3">
+<div class="search-box"><i class="bi bi-search"></i><input type="search" id="searchInput" class="form-control" placeholder="Search hoodies, tees, joggers" autocomplete="off" aria-label="Search products"></div>
+<ul class="search-suggestions list-unstyled" id="searchSuggestions" role="listbox"></ul>
+</div></div>
+</header>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="mobileMenu" aria-labelledby="mobileMenuLabel">
+<div class="offcanvas-header"><img src="./assets/images/logo/logo.png" alt="Drip District" height="44" id="mobileMenuLabel"><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+<div class="offcanvas-body">
+<div class="accordion accordion-flush" id="mobileAcc"><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-men">Men</button></h2>
+<div id="m-men" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=men">All men</a></li><li><a href="shop.html?cat=men&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=men&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=men&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=men&amp;type=polos">Polos</a></li><li><a href="shop.html?cat=men&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=men&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=men&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=men&amp;type=cargo-pants">Cargo pants</a></li><li><a href="shop.html?cat=men&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=men&amp;type=bombers">Bombers</a></li><li><a href="shop.html?cat=men&amp;type=coats">Coats</a></li></ul></div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-boys">Boys</button></h2>
+<div id="m-boys" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=boys">All boys</a></li><li><a href="shop.html?cat=boys&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=boys&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=boys&amp;type=shirts">Shirts</a></li><li><a href="shop.html?cat=boys&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=boys&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=boys&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=boys&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=boys&amp;type=bombers">Bombers</a></li></ul></div></div></div><div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#m-kids">Kids</button></h2>
+<div id="m-kids" class="accordion-collapse collapse" data-bs-parent="#mobileAcc"><div class="accordion-body"><ul class="list-unstyled mb-0"><li><a href="shop.html?cat=kids">All kids</a></li><li><a href="shop.html?cat=kids&amp;type=t-shirts">T-shirts</a></li><li><a href="shop.html?cat=kids&amp;type=hoodies">Hoodies</a></li><li><a href="shop.html?cat=kids&amp;type=sets">Sets</a></li><li><a href="shop.html?cat=kids&amp;type=joggers">Joggers</a></li><li><a href="shop.html?cat=kids&amp;type=jeans">Jeans</a></li><li><a href="shop.html?cat=kids&amp;type=shorts">Shorts</a></li><li><a href="shop.html?cat=kids&amp;type=jackets">Jackets</a></li><li><a href="shop.html?cat=kids&amp;type=rain-jackets">Rain jackets</a></li></ul></div></div></div></div>
+<ul class="list-unstyled mobile-links">
+<li><a href="shop.html?filter=new">New arrivals</a></li><li><a href="shop.html?filter=sale">Sale</a></li><li><a href="lookbook.html">Lookbook</a></li>
+<li><a href="wishlist.html">Wishlist</a></li><li><a href="account.html">My account</a></li><li><a href="track-order.html">Track order</a></li><li><a href="contact.html">Contact</a></li>
+</ul></div></div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="miniCart" aria-labelledby="miniCartLabel">
+<div class="offcanvas-header"><h2 class="offcanvas-title h5" id="miniCartLabel">Your cart</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button></div>
+<div class="offcanvas-body d-flex flex-column">
+<div class="ship-progress"><p class="ship-msg mb-1" data-ship-msg>You are Ks 225,000 away from free shipping</p><div class="progress" role="progressbar" aria-label="Free shipping progress"><div class="progress-bar" data-ship-bar style="width:0%"></div></div></div>
+<ul class="list-unstyled mini-cart-items flex-grow-1" id="miniCartItems"></ul>
+<p class="empty-note text-center" id="miniCartEmpty">Your cart is empty. <a href="shop.html">Start shopping</a></p>
+<div class="mini-cart-foot"><div class="d-flex justify-content-between fw-bold mb-3"><span>Subtotal</span><span id="miniCartSubtotal">Ks 0</span></div>
+<a href="cart.html" class="btn btn-outline-dd w-100 mb-2">View cart</a><a href="checkout.html" class="btn btn-dd w-100">Checkout</a></div>
+</div></div>
+<main id="main">
+<nav aria-label="Breadcrumb" class="crumbs"><div class="container"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item"><a href="cart.html">Cart</a></li><li class="breadcrumb-item active" aria-current="page">Checkout</li></ol></div></nav>
+
+<div class="page-head"><div class="container"><h1>Checkout</h1></div></div>
+<section class="section pt-4"><div class="container"><ol class="stepper list-unstyled"><li class="step active" data-step="1"><span>1</span>Information</li><li class="step" data-step="2"><span>2</span>Shipping</li><li class="step" data-step="3"><span>3</span>Payment</li></ol><div class="row g-4"><div class="col-lg-7">
+<form id="checkoutForm" novalidate>
+<div class="alert alert-info" role="status">Pay with KBZPay. Your order will be processed after we verify your payment.</div>
+<div class="step-pane" data-step="1"><h2 class="h5">Contact and address</h2><div class="row g-3"><div class="col-12"><label for="coEmail" class="form-label">Email</label><input type="email" class="form-control" id="coEmail" name="coEmail" required ></div><div class="col-md-6"><label for="coFirst" class="form-label">First name</label><input type="text" class="form-control" id="coFirst" name="coFirst" required ></div><div class="col-md-6"><label for="coLast" class="form-label">Last name</label><input type="text" class="form-control" id="coLast" name="coLast" required ></div><div class="col-12"><label for="coAddr" class="form-label">Address</label><input type="text" class="form-control" id="coAddr" name="coAddr" required ></div><div class="col-md-5"><label for="coCity" class="form-label">City</label><input type="text" class="form-control" id="coCity" name="coCity" required ></div><div class="col-md-4"><label for="coState" class="form-label">State</label><input type="text" class="form-control" id="coState" name="coState" required ></div><div class="col-md-3"><label for="coZip" class="form-label">ZIP code</label><input type="text" class="form-control" id="coZip" name="coZip" required ></div><div class="col-12"><label for="coPhone" class="form-label">Phone</label><input type="tel" class="form-control" id="coPhone" name="coPhone" ></div></div>
+<div class="step-nav"><a href="cart.html" class="btn btn-link">Back to cart</a><button type="button" class="btn btn-dd step-next">Continue to shipping</button></div></div>
+<div class="step-pane d-none" data-step="2"><h2 class="h5">Shipping method</h2>
+<div class="form-check option-box"><input class="form-check-input" type="radio" name="ship" id="shStd" value="standard" checked><label class="form-check-label" for="shStd">Standard, 3 to 6 days <strong>Ks 26,955</strong></label></div>
+<div class="form-check option-box"><input class="form-check-input" type="radio" name="ship" id="shExp" value="express"><label class="form-check-label" for="shExp">Express, 1 to 2 days <strong>Ks 54,000</strong></label></div>
+<div class="step-nav"><button type="button" class="btn btn-link step-back">Back</button><button type="button" class="btn btn-dd step-next">Continue to payment</button></div></div>
+<div class="step-pane d-none" data-step="3">
+<h2 class="h5">Pay with KBZPay</h2>
+<p>Place your order first. Then scan or save our KBZPay QR code, pay the exact amount, and upload your successful transaction screenshot.</p>
+<div id="kbzPaymentPanel" class="border rounded-3 p-3 mb-3">
+  <div class="text-center">
+    <img src="assets/images/payment/kbzpay.jpg" alt="Drip District KBZPay QR code" class="img-fluid mb-3" style="max-width:320px">
+    <p class="fw-semibold mb-1">KBZPay · KYAW MIN KHANT</p>
+    <a class="btn btn-outline-dark btn-sm" href="assets/images/payment/kbzpay.jpg" download="Drip-District-KBZPay-QR.jpg">Save QR image</a>
+  </div>
+  <p class="small mt-3 mb-2">Your exact order amount will appear after you place the order.</p>
+  <div id="paymentOrderSummary" class="alert alert-secondary d-none"></div>
+  <div id="paymentProofArea" class="d-none">
+    <label for="paymentProof" class="form-label fw-semibold">Upload transaction screenshot</label>
+    <input type="file" id="paymentProof" class="form-control" accept="image/png,image/jpeg,image/webp" required>
+    <small class="text-muted">JPG, PNG or WebP · Maximum 5 MB</small>
+    <button type="button" id="uploadPaymentProof" class="btn btn-dd w-100 mt-3">Submit payment screenshot</button>
+  </div>
+  <div id="paymentProofFeedback" class="small mt-2" role="status"></div>
+</div>
+<div class="step-nav"><button type="button" class="btn btn-link step-back" id="backToShipping">Back</button><button type="submit" class="btn btn-dd btn-lg" id="placeKbzOrder">Place order & continue to payment</button></div>
+</div>
+</form></div>
+<div class="col-lg-5"><aside class="summary-box"><h2 class="h5">Order summary</h2><ul class="list-unstyled" id="checkoutItems"></ul>
+<dl class="summary-list"><div><dt>Subtotal</dt><dd id="coSub">Ks 0</dd></div><div><dt>Discount</dt><dd id="coDisc">-Ks 0</dd></div><div><dt>Shipping</dt><dd id="coShip">Ks 22,500</dd></div><div class="total"><dt>Total</dt><dd id="coTotal">Ks 0</dd></div></dl></aside></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="container">
+<div class="row g-4">
+<div class="col-lg-4"><img src="./assets/images/logo/logo.png" alt="Drip District" height="64" class="mb-3"><p>Everyday Drip District | Clothing for Men, Boys and Kids. Made to be worn hard and washed often.</p>
+<div class="social"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div></div>
+<div class="col-6 col-lg-2"><h2 class="footer-title">Shop</h2><ul class="list-unstyled"><li><a href="shop.html?cat=men">Men</a></li><li><a href="shop.html?cat=boys">Boys</a></li><li><a href="shop.html?cat=kids">Kids</a></li><li><a href="shop.html?filter=new">New arrivals</a></li><li><a href="shop.html?filter=sale">Sale</a></li></ul></div>
+<div class="col-6 col-lg-2"><h2 class="footer-title">Help</h2><ul class="list-unstyled"><li><a href="faq.html">FAQ</a></li><li><a href="shipping-returns.html">Shipping and returns</a></li><li><a href="size-guide.html">Size guide</a></li><li><a href="track-order.html">Track order</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div class="col-lg-4"><h2 class="footer-title">Get 10% off your first order</h2><form class="newsletter-form" id="footerNewsletter"><label for="footerEmail" class="visually-hidden">Email address</label><div class="input-group"><input type="email" id="footerEmail" class="form-control" placeholder="Your email" required><button class="btn btn-dd" type="submit">Sign up</button></div></form></div>
+</div>
+<div class="footer-bottom"><p class="mb-0">&copy; <span id="year">2026</span> Drip District. All rights reserved.</p>
+<div class="pay-icons" aria-label="Accepted payments"><i class="bi bi-credit-card"></i><i class="bi bi-paypal"></i><i class="bi bi-apple"></i><i class="bi bi-google"></i><i class="bi bi-wallet2"></i></div></div>
+</div></footer>
+
+<div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="qvTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content">
+<button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal-body"><div class="row g-4"><div class="col-md-6"><img src="" alt="" id="qvImage" class="img-fluid"></div>
+<div class="col-md-6"><h2 class="h4" id="qvTitle"></h2><div class="product-rating mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div><p class="fs-5 fw-bold" id="qvPrice"></p>
+<p class="small" id="qvDesc">Soft heavyweight cotton with a relaxed fit.</p>
+<div class="mb-3"><span class="form-label d-block">Size</span><div class="size-options" id="qvSizes"></div></div>
+<div class="d-flex gap-2"><button class="btn btn-dd flex-grow-1" id="qvAdd" type="button">Add to cart</button><a href="product.html" class="btn btn-outline-dd" id="qvLink">Full details</a></div></div></div></div>
+</div></div></div>
+
+<div class="modal fade" id="newsletterModal" tabindex="-1" aria-labelledby="nlTitle" aria-hidden="true"><div class="modal-dialog modal-dialog-centered"><div class="modal-content newsletter-modal">
+<button type="button" class="btn-close modal-x" data-bs-dismiss="modal" aria-label="Close"></button>
+<div class="modal-body text-center p-4 p-md-5"><img src="./assets/images/logo/logo.png" alt="" height="70" class="mb-3"><h2 class="h3" id="nlTitle">Take 10% off your first order</h2><p>Join the list for new drops and member-only sales.</p>
+<form id="popupNewsletter"><label for="popupEmail" class="visually-hidden">Email address</label><input type="email" id="popupEmail" class="form-control mb-2" placeholder="Your email" required><button class="btn btn-dd w-100" type="submit">Get my code</button></form></div>
+</div></div></div>
+
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" id="toastBox" aria-live="polite"></div>
+<a href="https://wa.me/10000000000" class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<button type="button" id="backToTop" class="back-top" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+<script src="vendor/jquery/jquery-3.7.1.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="js/products.js"></script><script src="js/cart.js"></script><script src="js/main.js"></script><script src="js/navbar.js"></script><script src="js/animations.js"></script>
+</body></html>
