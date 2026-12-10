@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var API='http://localhost:5001/api';
+var API ='https://kyawminkhant976-github-io.onrender.com/api';
 function token(){return sessionStorage.getItem('dd_api_token')||localStorage.getItem('dd_api_token')||'';}
 function request(path,options){options=options||{};var headers=Object.assign({'Authorization':'Bearer '+token()},options.headers||{});if(options.body)headers['Content-Type']='application/json';return fetch(API+path,Object.assign({},options,{headers:headers})).then(async function(r){var d={};try{d=await r.json();}catch(e){}if(!r.ok)throw new Error(d.message||'Request failed');return d;});}
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
