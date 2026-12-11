@@ -40,22 +40,49 @@ $(async function () {
     releaseUnusedPhotos();
   }
 
-  async function getPhotoUrl(path) {
+  async function getPhotoUrl(path, { refresh = false } = {}) {
     if (!path) return null;
+    if (refresh) photoCache.delete(path);
     const cached = photoCache.get(path);
-    if (cached && cached.expiresAt > Date.now() + signedUrlRefreshWindow * 1000) return cached.promise;
+    if (cached && (!cached.expiresAt || cached.expiresAt > Date.now() + signedUrlRefreshWindow * 1000)) return cached.promise;
     const entry = { expiresAt: 0, promise: null };
-    entry.promise = client.storage.from('jade-product-photos').createSignedUrl(path, signedUrlLifetime).then(({ data, error }) => {
-      if (error || !data?.signedUrl) throw error || new Error('Signed URL creation returned no URL.');
-      if (!wantedPhotoPaths.has(path)) {
-        if (photoCache.get(path) === entry) photoCache.delete(path);
-        return null;
+    entry.promise = (async () => {
+      let lastError;
+      for (let attempt = 1; attempt <= 2; attempt += 1) {
+        try {
+          const { data, error } = await client.storage.from('jade-product-photos').createSignedUrl(path, signedUrlLifetime);
+          if (!error && data?.signedUrl) {
+            if (!wantedPhotoPaths.has(path)) {
+              if (photoCache.get(path) === entry) photoCache.delete(path);
+              return null;
+            }
+            entry.expiresAt = Date.now() + signedUrlLifetime * 1000;
+            // Resolve Storage SDK relative URLs against the Supabase project origin.
+            const projectUrl = window.SUPABASE_CONFIG?.url;
+            const signedUrl = projectUrl ? new URL(data.signedUrl, `${projectUrl.replace(/\/$/, '')}/`).href : data.signedUrl;
+            console.debug('[collection photos] signed URL ready', { path, attempt, expiresInSeconds: signedUrlLifetime });
+            return signedUrl;
+          }
+          lastError = error || new Error('Signed URL response did not include a URL.');
+        } catch (error) {
+          lastError = error;
+        }
+        console.error('[collection photos] signed URL request failed', {
+          path,
+          attempt,
+          status: lastError.status ?? lastError.statusCode ?? null,
+          message: lastError.message,
+        });
+        if (attempt < 2) await new Promise((resolve) => window.setTimeout(resolve, 350));
       }
-      entry.expiresAt = Date.now() + signedUrlLifetime * 1000;
-      return data.signedUrl;
-    }).catch((error) => {
+      throw lastError;
+    })().catch((error) => {
       if (photoCache.get(path) === entry) photoCache.delete(path);
-      console.warn('Unable to load product photo:', path, error.message);
+      console.error('[collection photos] could not create signed URL after retry', {
+        path,
+        status: error.status ?? error.statusCode ?? null,
+        message: error.message,
+      });
       return null;
     });
     photoCache.set(path, entry);
@@ -68,7 +95,11 @@ $(async function () {
     image.dataset.loading = 'true';
     const url = await getPhotoUrl(path);
     image.dataset.loading = 'false';
-    if (url && image.isConnected && image.dataset.photo === path) image.src = url;
+    if (url && image.isConnected && image.dataset.photo === path) {
+      image.loading = 'eager';
+      image.dataset.signedUrl = url;
+      image.src = url;
+    }
   }
 
   let photoObserver;
@@ -82,6 +113,7 @@ $(async function () {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         observer.unobserve(entry.target);
+        console.debug('[collection photos] card entered preload area', { path: entry.target.dataset.photo });
         loadImageElement(entry.target);
       });
     }, { rootMargin: '180px 0px', threshold: 0.01 });
@@ -90,11 +122,67 @@ $(async function () {
 
   function wirePhotoFallbacks(root) {
     root.querySelectorAll('img.product-photo').forEach((image) => {
-      image.addEventListener('error', () => {
-        image.onerror = null;
-        image.src = fallbackPhoto;
-      }, { once: true });
+      image.addEventListener('load', () => {
+        if (image.currentSrc === fallbackPhoto) return;
+        console.info('[collection photos] card photo loaded', {
+          path: image.dataset.photo,
+          width: image.naturalWidth,
+          height: image.naturalHeight,
+        });
+      });
+      image.addEventListener('error', () => handlePhotoImageError(image));
     });
+  }
+
+  async function diagnoseImageRequest(url, path) {
+    if (!url || url === fallbackPhoto) return;
+    try {
+      const response = await fetch(url, { headers: { Range: 'bytes=0-0' }, cache: 'no-store' });
+      const responseDetail = response.ok ? null : (await response.text()).slice(0, 300);
+      console.error('[collection photos] image request response', {
+        path,
+        status: response.status,
+        statusText: response.statusText,
+        contentType: response.headers.get('content-type'),
+        responseDetail,
+      });
+    } catch (error) {
+      console.error('[collection photos] image request diagnostic failed', {
+        path,
+        message: error.message,
+        name: error.name,
+      });
+    }
+  }
+
+  async function handlePhotoImageError(image) {
+    if (image.dataset.photoFallbackApplied === 'true') return;
+    const path = image.dataset.photo || image.closest('[data-photo]')?.dataset.photo;
+    const failedUrl = image.dataset.signedUrl || image.currentSrc;
+    const retries = Number(image.dataset.photoRetries || 0);
+    console.error('[collection photos] image element failed', {
+      path,
+      attempt: retries + 1,
+      currentSrcHost: (() => { try { return new URL(failedUrl).host; } catch { return null; } })(),
+      naturalWidth: image.naturalWidth,
+      naturalHeight: image.naturalHeight,
+      online: navigator.onLine,
+      userAgent: navigator.userAgent,
+    });
+    await diagnoseImageRequest(failedUrl, path);
+    if (retries < 1 && path && image.isConnected) {
+      image.dataset.photoRetries = String(retries + 1);
+      const url = await getPhotoUrl(path, { refresh: true });
+      if (url && image.isConnected) {
+        image.dataset.signedUrl = url;
+        image.src = url;
+        return;
+      }
+    }
+    image.dataset.photoFallbackApplied = 'true';
+    image.onerror = null;
+    image.src = fallbackPhoto;
+    console.error('[collection photos] showing fallback after signed URL refresh attempt', { path, retries });
   }
 
   function releaseUnusedPhotos() {
@@ -108,7 +196,11 @@ $(async function () {
     await Promise.all(photos.map(async (photo, index) => {
       const url = await getPhotoUrl(photo.storage_path);
       const image = document.querySelector(`#detailSlides img[data-photo-index="${index}"]`);
-      if (url && image && activeGallery === photos) image.src = url;
+      if (url && image && activeGallery === photos) {
+        image.dataset.photo = photo.storage_path;
+        image.dataset.signedUrl = url;
+        image.src = url;
+      }
     }));
   }
 
@@ -209,7 +301,10 @@ $(async function () {
     activeGallery.forEach((photo) => wantedPhotoPaths.add(photo.storage_path));
     releaseUnusedPhotos();
     $('#detailSlides').html(activeGallery.map((photo, index) => `<div class="carousel-item ${index === 0 ? 'active' : ''}"><img src="${fallbackPhoto}" data-photo-index="${index}" alt="${escapeHtml(photo.alt_text || `${product.name} photo ${index + 1}`)}" decoding="async"></div>`).join(''));
-    document.querySelectorAll('#detailSlides img').forEach((image) => image.addEventListener('error', () => { image.onerror = null; image.src = fallbackPhoto; }, { once: true }));
+    document.querySelectorAll('#detailSlides img').forEach((image, index) => {
+      image.dataset.photo = activeGallery[index].storage_path;
+      image.addEventListener('error', () => handlePhotoImageError(image));
+    });
     zoom = 1;
     bootstrap.Carousel.getOrCreateInstance('#detailCarousel', { interval: false }).to(0);
     bootstrap.Modal.getOrCreateInstance('#detailModal').show();
