@@ -9,6 +9,8 @@ $(async function () {
   const fallbackPhoto = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#20342b"/><path d="M400 155c-130 0-225 110-225 220 0 82 61 135 143 135 49 0 74-22 82-48 8 26 33 48 82 48 82 0 143-53 143-135 0-110-95-220-225-220Z" fill="#4c806a"/><path d="M400 198v238" stroke="#c0a56c" stroke-width="8" opacity=".8"/></svg>')}`;
   const pageSize = () => window.matchMedia('(max-width: 767px)').matches ? 4 : 3;
   const escapeHtml = (value) => $('<div>').text(value ?? '').html();
+  const signedUrlLifetime = 300;
+  const signedUrlRefreshWindow = 30;
 
   function renderProducts(query = $('#collectionSearch').val() || '') {
     const normalizedQuery = query.toLowerCase();
@@ -41,18 +43,16 @@ $(async function () {
   async function getPhotoUrl(path) {
     if (!path) return null;
     const cached = photoCache.get(path);
-    if (cached) return cached.promise;
-    const entry = { url: null, promise: null };
-    entry.promise = client.storage.from('jade-product-photos').download(path).then(({ data, error }) => {
-      if (error || !data) throw error || new Error('Photo download returned no file.');
-      entry.url = URL.createObjectURL(data);
+    if (cached && cached.expiresAt > Date.now() + signedUrlRefreshWindow * 1000) return cached.promise;
+    const entry = { expiresAt: 0, promise: null };
+    entry.promise = client.storage.from('jade-product-photos').createSignedUrl(path, signedUrlLifetime).then(({ data, error }) => {
+      if (error || !data?.signedUrl) throw error || new Error('Signed URL creation returned no URL.');
       if (!wantedPhotoPaths.has(path)) {
-        URL.revokeObjectURL(entry.url);
-        entry.url = null;
         if (photoCache.get(path) === entry) photoCache.delete(path);
         return null;
       }
-      return entry.url;
+      entry.expiresAt = Date.now() + signedUrlLifetime * 1000;
+      return data.signedUrl;
     }).catch((error) => {
       if (photoCache.get(path) === entry) photoCache.delete(path);
       console.warn('Unable to load product photo:', path, error.message);
@@ -100,7 +100,6 @@ $(async function () {
   function releaseUnusedPhotos() {
     for (const [path, entry] of photoCache) {
       if (wantedPhotoPaths.has(path)) continue;
-      if (entry.url) URL.revokeObjectURL(entry.url);
       photoCache.delete(path);
     }
   }
