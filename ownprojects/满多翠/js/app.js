@@ -204,20 +204,43 @@ $(async function () {
     }));
   }
 
-  function initializeHeroVideo() {
-    const video = document.querySelector('.hero-video');
-    if (!video || window.matchMedia('(max-width: 767px)').matches || navigator.connection?.saveData) return;
-    const start = () => {
-      const source = video.querySelector('source[data-src]');
-      if (!source) return;
-      source.src = source.dataset.src;
-      source.removeAttribute('data-src');
-      video.preload = 'metadata';
-      video.load();
-      video.play().catch(() => {});
-    };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 2500 });
-    else window.setTimeout(start, 1200);
+  function initializeVideoControls() {
+    document.querySelectorAll('.video-play-toggle').forEach((button) => {
+      const video = document.getElementById(button.dataset.videoTarget);
+      if (!video) return;
+
+      const playLabel = button.querySelector('span:last-child');
+      const playIcon = button.querySelector('span:first-child');
+      const syncButton = () => {
+        const isPlaying = !video.paused && !video.ended;
+        playLabel.textContent = isPlaying ? 'Pause video' : 'Play video';
+        playIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
+        button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${video.id === 'heroVideo' ? 'hero' : 'About'} video`);
+        button.setAttribute('aria-pressed', String(isPlaying));
+      };
+
+      video.addEventListener('play', syncButton);
+      video.addEventListener('pause', syncButton);
+      video.addEventListener('ended', syncButton);
+      video.addEventListener('error', () => {
+        button.disabled = true;
+        playLabel.textContent = 'Video unavailable';
+        button.setAttribute('aria-label', 'Video unavailable');
+      });
+      button.addEventListener('click', async () => {
+        if (!video.paused && !video.ended) {
+          video.pause();
+          return;
+        }
+        try {
+          await video.play();
+        } catch (error) {
+          syncButton();
+          console.info(`[video] ${video.id} playback needs another user tap`, error.message);
+        }
+      });
+      syncButton();
+    });
   }
 
   function updateContactLink(selector, value, href) {
@@ -268,7 +291,7 @@ $(async function () {
   }
 
   if (client) loadSiteContent();
-  initializeHeroVideo();
+  initializeVideoControls();
   await loadProducts();
   $('#collectionSearch').on('input', function () { currentPage = 1; renderProducts($(this).val()); });
   $('#collectionPagination').on('click', '.page-button', function () { currentPage = Number($(this).data('page')); renderProducts(); });

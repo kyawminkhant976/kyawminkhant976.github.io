@@ -31,10 +31,11 @@
 
   <main>
     <section class="hero" id="home">
-      <video class="hero-video" muted loop playsinline preload="none" poster="assets/hero.jpg" aria-hidden="true">
-        <source data-src="assets/video/about.mp4" type="video/mp4">
+      <video class="hero-video" id="heroVideo" controls muted loop playsinline preload="none" poster="assets/hero.jpg" aria-label="Hero jade video">
+        <source src="assets/video/about.mp4" type="video/mp4">
       </video>
       <div class="shade"></div>
+      <button class="video-play-toggle hero-video-toggle" type="button" data-video-target="heroVideo" aria-label="Play hero video" aria-pressed="false"><span aria-hidden="true">▶</span><span>Play video</span></button>
         <div class="hero-copy container">
           <p class="eyebrow">AUTHENTIC BURMESE JADE</p>
           <h1>Heritage in every<br>green reflection.</h1>
@@ -61,7 +62,7 @@
 
     <section class="story section-pad" id="about">
       <div class="container"><div class="row g-5 align-items-center">
-        <div class="col-lg-6"><div class="video-frame"><video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-label="Burmese jade video"><source src="assets/video/about.mp4" type="video/mp4">Your browser does not support the video.</video></div></div>
+        <div class="col-lg-6"><div class="video-frame"><video id="aboutVideo" controls muted loop playsinline preload="none" poster="assets/hero.jpg" aria-label="Burmese jade video"><source src="assets/video/about.mp4" type="video/mp4">Your browser does not support the video.</video><button class="video-play-toggle about-video-toggle" type="button" data-video-target="aboutVideo" aria-label="Play About video" aria-pressed="false"><span aria-hidden="true">▶</span><span>Play video</span></button></div></div>
         <div class="col-lg-6 about-copy"><p class="eyebrow dark">ABOUT 满多翠</p><h2>Discover the character of Burmese jade.</h2><p class="about-text">满多翠 presents Burmese jade with a focus on its natural beauty, craftsmanship, and origin. Explore the collection and learn more about the qualities that make every piece distinctive.</p><a class="btn btn-gold" href="#collection">Explore our collection</a></div>
       </div></div>
     </section>
