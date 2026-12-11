@@ -26,7 +26,7 @@ The table policies allow anonymous visitors to select published products, their 
    - `SUPABASE_URL`: the project URL from Supabase.
    - `SUPABASE_PUBLISHABLE_KEY`: the project's publishable key (or anon key).
 2. In **Settings → Pages → Build and deployment**, choose **GitHub Actions**.
-3. The workflow `.github/workflows/deploy-pages.yml` currently deploys on pushes to `main` and on manual dispatch. If the site's deployment branch is named differently, update `branches: [main]` in that workflow.
+3. The repository-root workflow is `.github/workflows/deploy-pages.yml`. It deploys on pushes to `main` that affect `ownprojects/满多翠/` or the workflow itself, and on manual dispatch. If the deployment branch has a different name, update `branches: [main]` there.
 4. Push to `main` or run the workflow from the Actions tab. It creates `js/supabase-config.js` in the deployment artifact from the two repository variables. That generated file is not committed.
 
 The Supabase URL and publishable/anon key are public browser configuration. They are passed to the deployed frontend and do not grant write access by themselves; RLS policies are the security boundary. Never add a Supabase `service_role` or secret key, administrator password, or other secret to repository variables used by the frontend, source files, or this repository. If a service-role key is ever needed for a future server-side task, it must live only in that server's protected environment.
