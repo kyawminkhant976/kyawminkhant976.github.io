@@ -79,38 +79,6 @@ body {
   object-position:center 40%
 }
 
-.video-play-toggle {
-  z-index:4;
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  padding:11px 17px;
-  border:1px solid var(--jade);
-  border-radius:999px;
-  background:rgba(9,21,16,.88);
-  color:#fff;
-  font:600 12px Manrope,Arial,sans-serif;
-  cursor:pointer;
-  transition:background .2s,color .2s,border-color .2s
-}
-
-.video-play-toggle:hover,.video-play-toggle:focus-visible {
-  border-color:var(--gold);
-  background:var(--gold);
-  color:var(--forest)
-}
-
-.video-play-toggle:focus-visible {
-  outline:3px solid #fff;
-  outline-offset:3px
-}
-
-.hero-video-toggle {
-  position:absolute;
-  left:max(calc((100vw - 1140px)/2),25px);
-  bottom:72px
-}
-
 .shade {
   position:absolute;
   inset:0;
@@ -481,13 +449,6 @@ footer {
   width:100%;
   height:100%;
   object-fit:cover
-}
-
-.about-video-toggle {
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%)
 }
 
 .story p:not(.eyebrow) {

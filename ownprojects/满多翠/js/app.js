@@ -204,42 +204,14 @@ $(async function () {
     }));
   }
 
-  function initializeVideoControls() {
-    document.querySelectorAll('.video-play-toggle').forEach((button) => {
-      const video = document.getElementById(button.dataset.videoTarget);
-      if (!video) return;
-
-      const playLabel = button.querySelector('span:last-child');
-      const playIcon = button.querySelector('span:first-child');
-      const syncButton = () => {
-        const isPlaying = !video.paused && !video.ended;
-        playLabel.textContent = isPlaying ? 'Pause video' : 'Play video';
-        playIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
-        button.setAttribute('aria-label', `${isPlaying ? 'Pause' : 'Play'} ${video.id === 'heroVideo' ? 'hero' : 'About'} video`);
-        button.setAttribute('aria-pressed', String(isPlaying));
-      };
-
-      video.addEventListener('play', syncButton);
-      video.addEventListener('pause', syncButton);
-      video.addEventListener('ended', syncButton);
-      video.addEventListener('error', () => {
-        button.disabled = true;
-        playLabel.textContent = 'Video unavailable';
-        button.setAttribute('aria-label', 'Video unavailable');
+  function initializeVideos() {
+    document.querySelectorAll('video[autoplay]').forEach((video) => {
+      video.muted = true;
+      video.playsInline = true;
+      video.play().catch((error) => {
+        // The poster remains visible if the browser or device blocks autoplay.
+        console.info(`[video] autoplay was blocked for ${video.id}; showing its poster`, error.message);
       });
-      button.addEventListener('click', async () => {
-        if (!video.paused && !video.ended) {
-          video.pause();
-          return;
-        }
-        try {
-          await video.play();
-        } catch (error) {
-          syncButton();
-          console.info(`[video] ${video.id} playback needs another user tap`, error.message);
-        }
-      });
-      syncButton();
     });
   }
 
@@ -291,7 +263,7 @@ $(async function () {
   }
 
   if (client) loadSiteContent();
-  initializeVideoControls();
+  initializeVideos();
   await loadProducts();
   $('#collectionSearch').on('input', function () { currentPage = 1; renderProducts($(this).val()); });
   $('#collectionPagination').on('click', '.page-button', function () { currentPage = Number($(this).data('page')); renderProducts(); });
