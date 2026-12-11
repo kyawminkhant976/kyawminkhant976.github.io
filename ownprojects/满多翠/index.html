@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore 满多翠 Burmese jade collection.">
+<link rel="icon" href="./assets/logo.png">
+  <title>满多翠 — Burmese Jade Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">满多翠</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#collection">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="assets/video/about.mp4" type="video/mp4">
+      </video>
+      <div class="shade"></div>
+        <div class="hero-copy container">
+          <p class="eyebrow">AUTHENTIC BURMESE JADE</p>
+          <h1>Heritage in every<br>green reflection.</h1>
+          <p>Discover carefully selected Burmese jade, presented with detailed information about each piece.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a class="btn btn-gold" href="#collection">Explore Collection</a>
+            <a class="btn btn-contact" href="#contact">Contact Us</a>
+          </div>
+        </div>
+      <div class="slide-count" aria-hidden="true">满多翠</div>
+    </section>
+
+    <section class="collection section-pad" id="collection">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE COLLECTION</p><h2>Explore the jade collection</h2></div>
+          <input class="collection-search" id="collectionSearch" type="search" placeholder="Search the collection…" aria-label="Search the collection">
+        </div>
+        <div class="row g-4" id="productGrid"></div>
+        <nav class="collection-pagination" id="collectionPagination" aria-label="Collection pages"></nav>
+        <p class="text-center py-5 d-none" id="emptySearch">No pieces match your search.</p>
+      </div>
+    </section>
+
+    <section class="story section-pad" id="about">
+      <div class="container"><div class="row g-5 align-items-center">
+        <div class="col-lg-6"><div class="video-frame"><video autoplay muted loop playsinline preload="metadata" poster="assets/hero.jpg" aria-label="Burmese jade video"><source src="assets/video/about.mp4" type="video/mp4">Your browser does not support the video.</video></div></div>
+        <div class="col-lg-6 about-copy"><p class="eyebrow dark">ABOUT 满多翠</p><h2>Discover the character of Burmese jade.</h2><p class="about-text">满多翠 presents Burmese jade with a focus on its natural beauty, craftsmanship, and origin. Explore the collection and learn more about the qualities that make every piece distinctive.</p><a class="btn btn-gold" href="#collection">Explore our collection</a></div>
+      </div></div>
+    </section>
+
+    <section class="contact section-pad" id="contact">
+      <div class="container">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Contact 满多翠</h2>
+        <p class="contact-intro">Reach us for private consultations, product verification, and custom jade sourcing.</p>
+        <div class="consultation">
+          <h3>Private Consultation</h3>
+          <p>Our team responds to inquiries with personal attention. Please share any product IDs or specific requests so we can help you faster.</p>
+        </div>
+        <div class="contact-list">
+          <article><h3>Phone</h3><a href="tel:+8614787355553">+86 147 8735 5553</a></article>
+          <article><h3>WeChat</h3><button class="copy-contact" type="button" data-copy="aungsoemin88">aungsoemin88</button></article>
+          <article><h3>Email</h3><button class="copy-contact" type="button" data-copy="rheoshorts@gmail.com">rheoshorts@gmail.com</button></article>
+          <article><h3>Address</h3><p>云南省-德宏傣族景颇族自治州-瑞丽市-勐卯街道、瑞丽市瑞江路93号泛亚国际2栋10号</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="footer-brand" href="#home"><b>满多翠</b><span>Burmese Jade Atelier</span></a><p>Premium Burmese jade curated with heritage, clarity, and personal service.</p></div>
+      <div><h3>Explore</h3><a href="#home">Home</a><a href="#about">About</a><a href="#collection">Products</a><a href="#contact">Contact</a></div>
+      <div><h3>Contact</h3><a class="phone-link" href="tel:+8614787355553">+86 147 8735 5553</a><button class="copy-contact" type="button" data-copy="aungsoemin88">aungsoemin88</button><button class="copy-contact" type="button" data-copy="rheoshorts@gmail.com">rheoshorts@gmail.com</button></div>
+    </div>
+    <div class="footer-bottom container">© 2026 满多翠. Crafted in Myanmar, shared with the world.</div>
+  </footer>
+
+  <div class="modal fade" id="detailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered"><div class="modal-content detail-content">
+      <button class="modal-close" type="button" data-bs-dismiss="modal" aria-label="Close">×</button>
+      <div class="row g-0">
+        <div class="col-lg-7 gallery"><div class="carousel slide" id="detailCarousel"><div class="carousel-inner" id="detailSlides"></div><button class="carousel-control-prev" type="button" data-bs-target="#detailCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#detailCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div><div class="zoom-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><span>Click photo to zoom</span></div></div>
+        <div class="col-lg-5 modal-body"><p class="eyebrow dark">COLLECTION DETAIL</p><h2 id="modalTitle"></h2><p id="modalDescription"></p><dl><dt>Origin</dt><dd id="modalOrigin"></dd><dt>Material</dt><dd id="modalMaterial"></dd><dt>Details</dt><dd id="modalQuality"></dd></dl><small>Contact us to confirm piece-specific provenance and availability.</small></div>
+      </div>
+    </div></div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
