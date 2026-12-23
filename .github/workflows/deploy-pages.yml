@@ -1,10 +1,10 @@
-name: Deploy 满多翠 GitHub Pages site
+name: Deploy GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - 'ownprojects/满多翠/**'
+      - '**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
 
@@ -22,27 +22,35 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Build 满多翠 site with public Supabase config
+
+      - name: Prepare site files
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          test -n "$SUPABASE_URL" || { echo "Missing repository variable SUPABASE_URL"; exit 1; }
-          test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "Missing repository variable SUPABASE_PUBLISHABLE_KEY"; exit 1; }
-          PROJECT_DIR='ownprojects/满多翠'
           mkdir -p _site
-          cp "$PROJECT_DIR/index.html" "$PROJECT_DIR/admin.html" _site/
-          cp -R "$PROJECT_DIR/css" "$PROJECT_DIR/js" "$PROJECT_DIR/assets" _site/
-          SUPABASE_URL="$SUPABASE_URL" SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" node --input-type=module -e '
-            import { writeFileSync } from "node:fs";
-            const config = {
-              url: process.env.SUPABASE_URL,
-              publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
-            };
-            writeFileSync("_site/js/supabase-config.js", `window.SUPABASE_CONFIG = ${JSON.stringify(config)};\n`);
-          '
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
+
+          if [ -f "_site/ownprojects/满多翠/index.html" ]; then
+            test -n "$SUPABASE_URL" || { echo "Missing repository variable SUPABASE_URL"; exit 1; }
+            test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "Missing repository variable SUPABASE_PUBLISHABLE_KEY"; exit 1; }
+
+            mkdir -p "_site/ownprojects/满多翠/js"
+            SUPABASE_URL="$SUPABASE_URL" SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY" node --input-type=module -e '
+              import { writeFileSync } from "node:fs";
+              const config = {
+                url: process.env.SUPABASE_URL,
+                publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
+              };
+              writeFileSync("_site/ownprojects/满多翠/js/supabase-config.js", `window.SUPABASE_CONFIG = ${JSON.stringify(config)};\n`);
+            '
+          fi
+
+          touch _site/.nojekyll
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
