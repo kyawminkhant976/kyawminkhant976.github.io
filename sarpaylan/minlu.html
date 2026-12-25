@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SarPayLann - စာပေလမ်း</title>
+    <link rel="icon" href="images/faviicon.png">
+    <meta name="keywords"
+        content="Burmese books, Myanmar books, Myanmar authors, Burmese authors, Myanmar literature, Burmese literature, Myanmar book library, စာပေ, စာအုပ်‰">
+    <meta name="description"
+        content="Explore Burmese books and authors on စာပေလမ်း. Discover Myanmar literature, find books to read, and download available book files.">
+
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+
+    <!-- icon -->
+    <link rel="stylesheet" href="icon/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="icon/fontawesome/js/all.min.js">
+</head>
+
+<body data-bs-theme="light">
+
+    <!-- start of nav -->
+    <nav class="navbar lg:navbar-expand nav_bar_color web_color bg-1 sticky-top">
+        <div class="container">
+
+            <a href="index.html" class="navbar-brand">
+                <img src="images/logo.png" alt="" class="logo">
+            </a>
+
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#navbarDarkDrawer" aria-controls="navbarDarkDrawer" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+
+            <dialog class="drawer drawer-end" id="navbarDarkDrawer" aria-labelledby="navbarDarkDrawerLabel">
+
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarDarkDrawerLabel">SarPayLann - စာပေလမ်း</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+
+                <div class="drawer-body">
+                    <ul class="nav navbar-nav lg:ms-auto gap-7">
+                        <li class="nav-item web_color">
+                            <a href="index.html" class="nav-link mx-4 page-active " aria-current="page">Home</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="books.html" class="nav-link mx-4 page-active " aria-current="page">Books</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                                Category <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                            <div class="menu">
+                                <a class="menu-item" href="books.html">Best Seller</a>
+                                <a class="menu-item" href="books.html">Novel</a>
+                                <a class="menu-item" href="books.html">Poetry</a>
+                                <a class="menu-item" href="books.html">Biography</a>
+                            </div>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="author.html" class="nav-link mx-4 page-active " aria-current="page">Authors</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="about.html" class="nav-link mx-4 page-active " aria-current="page">About</a>
+                        </li>
+                    </ul>
+
+                    <div class="nav navbar-nav lg:ms-auto gap-7">
+                        <i class="fa-solid fa-search nav-link mx-4 page-active fa-lg mt-4"></i>
+                        <a class="btn-solid nav_btn" href="signup.html">Sign Up</a>
+                        <a class="btn-outline nav_btn_outline" href="login.html">Login</a>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+    <!-- end of navbar -->
+
+    <!-- start of books -->
+    <section class="book_sec">
+        <div class="container my-6 lg:pt-12">
+            <div class="text-center">
+                <h2 class="mb-4 fw-bold text-uppercase web_color">Min Lu's Books</span></h2>
+                <div class="title_underline mb-5"></div>
+            </div>
+            <div class="row row-cols-1 md:row-cols-3 lg:row-cols-4">
+                <div class="col mb-5">
+                    <div class="card position-relative book_card shadow">
+                        <img src="images/ml1.png" alt="" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold fs-lg web_color book_text_color">အများနှင့်မသက်ဆိုင်သောလူ</h5>
+                            <!-- author name -->
+                            <div class="mb-5 fw-bold">
+                                <span class="text-muted ms-2  fs-sm book_text_color">မင်းလူ</span>
+                            </div>
+                            <!-- book detail & downloads -->
+                            <div>
+                                <a href="ml1.html" class="btn-outline theme-inverse btn-sm nav_btn rounded-pill mx-2 px-4">
+                                    <i class="fa-solid fa-circle-info me-2"></i>
+                                    Details
+                                </a>
+                                <a href="" class="btn-solid nav_btn btn-sm rounded-pill nav_btn_outline mx-2 px-4">
+                                    <i class="fa-solid fa-circle-down me-2"></i>
+                                    Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col mb-5">
+                    <div class="card position-relative book_card shadow">
+                        <img src="images/ml2.png" alt="" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold fs-lg web_color book_text_color">ရင်ထဲကဆောင်းရာသီ</h5>
+                            <!-- author name -->
+                            <div class="mb-5 fw-bold">
+                                <span class="text-muted ms-2  fs-sm book_text_color">မင်းလူ</span>
+                            </div>
+                            <!-- book detail & downloads -->
+                            <div>
+                                <a href="ml2.html" class="btn-outline theme-inverse btn-sm nav_btn rounded-pill mx-2 px-4">
+                                    <i class="fa-solid fa-circle-info me-2"></i>
+                                    Details
+                                </a>
+                                <a href="" class="btn-solid nav_btn btn-sm rounded-pill nav_btn_outline mx-2 px-4">
+                                    <i class="fa-solid fa-circle-down me-2"></i>
+                                    Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col mb-5">
+                    <div class="card position-relative book_card shadow">
+                        <img src="images/ml3.webp" alt="" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold fs-lg web_color book_text_color">ငှက်ကလေး</h5>
+                            <!-- author name -->
+                            <div class="mb-5 fw-bold">
+                                <span class="text-muted ms-2  fs-sm book_text_color">မင်းလူ</span>
+                            </div>
+                            <!-- book detail & downloads -->
+                            <div>
+                                <a href="ml3.html" class="btn-outline theme-inverse btn-sm nav_btn rounded-pill mx-2 px-4">
+                                    <i class="fa-solid fa-circle-info me-2"></i>
+                                    Details
+                                </a>
+                                <a href="" class="btn-solid nav_btn btn-sm rounded-pill nav_btn_outline mx-2 px-4">
+                                    <i class="fa-solid fa-circle-down me-2"></i>
+                                    Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col mb-5">
+                    <div class="card position-relative book_card shadow">
+                        <img src="images/ml4.jpeg" alt="" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold fs-lg web_color book_text_color">ကံ့ကော်နီ</h5>
+                            <!-- author name -->
+                            <div class="mb-5 fw-bold">
+                                <span class="text-muted ms-2  fs-sm book_text_color">မင်းလူ</span>
+                            </div>
+                            <!-- book detail & downloads -->
+                            <div>
+                                <a href="ml4.html" class="btn-outline theme-inverse btn-sm nav_btn rounded-pill mx-2 px-4">
+                                    <i class="fa-solid fa-circle-info me-2"></i>
+                                    Details
+                                </a>
+                                <a href="" class="btn-solid nav_btn btn-sm rounded-pill nav_btn_outline mx-2 px-4">
+                                    <i class="fa-solid fa-circle-down me-2"></i>
+                                    Download
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- pagination -->
+                <nav class="book-pagination" aria-label="Books pages">
+                    <a class="page-control" href="#" aria-label="Previous page">&lt;</a>
+
+                    <div class="page-numbers">
+                        <a href="#" class="active" aria-current="page">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">4</a>
+                        <span class="page-gap">...</span>
+                        <a href="#">17</a>
+                    </div>
+
+                    <a class="page-control" href="#" aria-label="Next page">&gt;</a>
+                </nav>
+            </div>
+    </section>
+    <!-- end of books -->
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="container py-6">
+            <div class="row mt-12 lg:pt-12">
+                <div class="col-12 md:col-4">
+                    <h4 class=" footer_color">SarPayLann - စာပေလမ်း</h4>
+                    <p class="my-6 footer_color">A place to discover Burmese books, authors, and stories.</p>
+
+                    <div>
+                        <a href="" class="text-decoration-none footer_a">
+                            <i class="fa-brands fa-facebook-f me-3  fs-lg"></i>
+                        </a>
+                        <a href="" class="text-decoration-none footer_a">
+                            <i class="fa-brands fa-facebook-messenger me-3  fs-lg"></i>
+                        </a>
+                        <a href="" class="text-decoration-none footer_a">
+                            <i class="fa-brands fa-telegram me-3  fs-lg"></i>
+                        </a>
+                        <a href="" class="text-decoration-none footer_a">
+                            <i class="fa-brands fa-weixin me-3  fs-lg"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-6 md:col-2">
+                    <h4 class="mb-5">Quick Links</h4>
+                    <div>
+                        <a href="index.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Home</a>
+                        <a href="books.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Books</a>
+                        <a href="author.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Authors</a>
+                        <a href="about.html" class="footer_items d-block text-decoration-none mb-2 footer_a">About</a>
+                    </div>
+                </div>
+                <div class="col-6 md:col-2">
+                    <h4 class="mb-5 footer_color">Explore</h4>
+                    <div>
+                        <a href="books.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Novels</a>
+                        <a href="books.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Poetry</a>
+                        <a href="books.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Stories</a>
+                        <a href="books.html" class="footer_items d-block text-decoration-none mb-2 footer_a">Biography</a>
+                    </div>
+                </div>
+                <div class="col-12 md:col-3">
+                    <h4 class="mb-5 footer_color">Contact Us</h4>
+                    <p class="d-block mb-4 footer_color"><i class="fa-solid fa-location-dot"></i>  Mingalar Taunga Nyunt, Yangon</p>
+
+                    <a href="tel:+959763762325" class="mb-4 text-decoration-none d-block footer_a"><i class="fa-solid fa-phone-volume"></i>  +959 763762325</a>
+                    
+                    <a href="mailto:rheoshorts@gmail.com" class="mb-4 text-decoration-none d-block footer_a"><i class="fa-solid fa-envelope"></i>  rheoshorts@gmail.com</a>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center pt-4 footer_color fs-sm">
+                &copy; 2027 <strong>SarPayLann - စာပေလမ်း</strong> - ALL RIGHT RESERVED
+            </p>
+        </div>
+    </footer>
+    <!-- end of footer -->
+
+</body>
+
+</html>

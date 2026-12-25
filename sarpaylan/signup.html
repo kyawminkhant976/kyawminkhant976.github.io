@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SarPayLann - စာပေလမ်း</title>
+    <link rel="icon" href="images/faviicon.png">
+    <meta name="keywords"
+        content="Burmese books, Myanmar books, Myanmar authors, Burmese authors, Myanmar literature, Burmese literature, Myanmar book library, စာပေ, စာအုပ်‰">
+    <meta name="description"
+        content="Explore Burmese books and authors on စာပေလမ်း. Discover Myanmar literature, find books to read, and download available book files.">
+
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous" />
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+"
+        crossorigin="anonymous"></script>
+
+    <!-- icon -->
+    <link rel="stylesheet" href="icon/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="icon/fontawesome/js/all.min.js">
+</head>
+
+<body data-bs-theme="light">
+
+    <!-- start of nav -->
+    <nav class="navbar lg:navbar-expand nav_bar_color web_color bg-1 sticky-top">
+        <div class="container">
+
+            <a href="index.html" class="navbar-brand">
+                <img src="images/logo.png" alt="" class="logo">
+            </a>
+
+            <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer"
+                data-bs-target="#navbarDarkDrawer" aria-controls="navbarDarkDrawer" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            </button>
+
+            <dialog class="drawer drawer-end" id="navbarDarkDrawer" aria-labelledby="navbarDarkDrawerLabel">
+
+                <div class="drawer-header">
+                    <h5 class="drawer-title" id="navbarDarkDrawerLabel">SarPayLann - စာပေလမ်း</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+
+                <div class="drawer-body">
+                    <ul class="nav navbar-nav lg:ms-auto gap-7">
+                        <li class="nav-item web_color">
+                            <a href="index.html" class="nav-link mx-4 page-active " aria-current="page">Home</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="books.html" class="nav-link mx-4 page-active " aria-current="page">Books</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                                Category <i class="fa-solid fa-angle-down"></i>
+                            </button>
+                            <div class="menu">
+                                <a class="menu-item" href="books.html">Best Seller</a>
+                                <a class="menu-item" href="books.html">Novel</a>
+                                <a class="menu-item" href="books.html">Poetry</a>
+                                <a class="menu-item" href="books.html">Biography</a>
+                            </div>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="author.html" class="nav-link mx-4 page-active " aria-current="page">Authors</a>
+                        </li>
+
+                        <li class="nav-item web_color">
+                            <a href="about.html" class="nav-link mx-4 page-active " aria-current="page">About</a>
+                        </li>
+                    </ul>
+
+                    <div class="nav navbar-nav lg:ms-auto gap-7">
+                        <i class="fa-solid fa-search nav-link mx-4 page-active fa-lg mt-4"></i>
+                        <a class="btn-solid nav_btn" href="signup.html">Sign Up</a>
+                        <a class="btn-outline nav_btn_outline" href="login.html">Login</a>
+                    </div>
+                </div>
+            </dialog>
+        </div>
+    </nav>
+    <!-- end of navbar -->
+
+    <!-- start of login -->
+     <div class="login_part">
+         <div class="container py-5 min-vh-100">
+             <div class="row justify-content-center align-items-center login_section">
+                 <div class="col-12 sm:col-10 md:col-8 lg:col-6 xl:col-5">
+                     <div class="card shadow-sm border-0">
+                         <div class="card-body p-4 md:p-5 web_color">
+     
+                             <h1 class="h2 text-center mb-2">Welcome To SarPayLann!</h1>
+                             <p class="text-center text-secondary mb-4">
+                                 Please Signup your account
+                             </p>
+     
+                             <form action="#">
+                                 <div class="mb-3">
+                                     <label for="email" class="form-label">Email Address</label>
+                                     <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                                 </div>
+     
+                                 <div>
+                                     <label for="password" class="form-label">Password</label>
+                                     <input type="password" id="password" name="password" placeholder="Enter your password" class="form-control">
+                                 </div>
+
+                                 <div>
+                                     <label for="password" class="form-label">Confirm Password</label>
+                                     <input type="password" id="password" name="password" placeholder="Confirm your password" class="form-control">
+                                 </div>
+     
+                                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4 mt-4">
+                                     <div class="form-check">
+                                         <input type="checkbox" id="remember" name="remember">
+                                         <label for="remember" class="form-check-label">Remember me</label>
+                                     </div>
+                                 </div>
+     
+                                 <button type="submit" class="btn btn-solid nav_btn w-100">
+                                     Signup
+                                 </button>
+                             </form>
+     
+                             <p class="text-center mt-4 mb-0">
+                                 Already have an account?
+                                 <a href="login.html" class="text-decoration-none web_color">Log In</a>
+                             </p>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </div>
+    <!-- end of login -->
+
+</body>
+
+</html>
